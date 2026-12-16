@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diecast Store & Dashboard 1:64 | Venta Directa</title>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-blue-bg: #eff6ff;
+            --accent-emerald: #059669;
+            --accent-emerald-bg: #ecfdf5;
+            --accent-amber: #d97706;
+            --accent-amber-bg: #fffbeb;
+            --accent-rose: #e11d48;
+            --accent-rose-bg: #fff1f2;
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 16px 32px -8px rgba(15, 23, 42, 0.16);
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.45;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Header & Showroom Banner */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #f8fafc;
+        }
+
+        .brand-sub {
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-header-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-header-ghost:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Hero Banner Profesional */
+        .hero-banner {
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 65%, #090d16 100%);
+            color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 28px 0 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (max-width: 780px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 99, 235, 0.18);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-headline {
+            font-size: clamp(22px, 3.2vw, 31px);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            max-width: 560px;
+            line-height: 1.55;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .hero-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-stats-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 18px;
+            backdrop-filter: blur(8px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .hero-stat-item {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .hero-stat-num {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .hero-stat-lbl {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* Buttons */
+        button, .btn {
+            font-family: inherit;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+        }
+
+        .btn-blue {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        .btn-blue:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        .btn-emerald {
+            background: var(--accent-emerald);
+            color: #fff;
+        }
+
+        .btn-emerald:hover:not(:disabled) {
+            background: #047857;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--text-main);
+            border-color: var(--border);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: var(--bg-subtle);
+            border-color: var(--border-strong);
+        }
+
+        .btn-subtle {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: var(--border);
+        }
+
+        .btn-subtle:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        .btn-amber-soft {
+            background: var(--accent-amber-bg);
+            color: #92400e;
+            border-color: #fde68a;
+        }
+
+        .btn-amber-soft:hover:not(:disabled) {
+            background: #fef3c7;
+        }
+
+        .btn-emerald-soft {
+            background: var(--accent-emerald-bg);
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+        .btn-emerald-soft:hover:not(:disabled) {
+            background: #d1fae5;
+        }
+
+        .btn-rose-soft {
+            background: var(--accent-rose-bg);
+            color: #9f1239;
+            border-color: #fecdd3;
+        }
+
+        .btn-rose-soft:hover:not(:disabled) {
+            background: #ffe4e6;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-green { background: #10b981; }
+        .dot-blue { background: #2563eb; }
+
+        .badge-count {
+            background: var(--accent-blue);
+            color: #fff;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Main Sections */
+        main {
+            flex: 1;
+            padding: 20px 0 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .card-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .kpi-card.highlight {
+            border-color: #a7f3d0;
+            background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .kpi-row {
+            margin-top: 8px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .kpi-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .pill-blue { background: var(--accent-blue-bg); color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .pill-amber { background: var(--accent-amber-bg); color: #92400e; border: 1px solid #fde68a; }
+        .pill-emerald { background: var(--accent-emerald-bg); color: #065f46; border: 1px solid #a7f3d0; }
+        .pill-slate { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+
+        /* Dashboard Funnel & Lists */
+        .dash-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        .dash-title {
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dash-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .funnel-box {
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .funnel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .funnel-bar-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .seg-avail { background: #2563eb; transition: width 0.35s ease; }
+        .seg-res { background: #f59e0b; transition: width 0.35s ease; }
+        .seg-sold { background: #10b981; transition: width 0.35s ease; }
+
+        .funnel-legend {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .legend-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 11px;
+        }
+
+        .legend-item strong {
+            display: block;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .dash-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+        }
+
+        .sub-box {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            background: var(--bg-page);
+        }
+
+        .sub-box-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .scroll-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .list-row {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        /* Contact & Payment Bar */
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .transfer-box {
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* Search & Filters */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+            max-width: 420px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 9px 12px 9px 34px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 13px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Product Grid */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+        }
+
+        .car-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-xs);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .car-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .car-card.sold-out {
+            opacity: 0.72;
+        }
+
+        .card-media {
+            height: 154px;
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 12px;
+        }
+
+        .card-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .media-badges-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .media-tag {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .svg-stage {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto 0;
+        }
+
+        .card-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card-series {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .urgency-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge-urgent {
+            background: var(--accent-rose-bg);
+            border: 1px solid #fecdd3;
+            color: #be123c;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .badge-low-stock {
+            background: var(--accent-amber-bg);
+            border: 1px solid #fde68a;
+            color: #b45309;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .badge-hot {
+            background: #ea580c;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-social-res {
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .meta-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .chip {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .color-swatch {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            display: inline-block;
+        }
+
+        .card-footer {
+            padding: 0 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-action-row {
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .price-tag {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .price-tag small {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .seller-box {
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .seller-profit-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .seller-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Modals & Drawer */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin: auto;
+        }
+
+        .modal-head {
+            padding: 14px 18px;
+            background: var(--bg-page);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-head h2 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 520px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .span-2 {
+                grid-column: span 1;
+            }
+            .funnel-legend {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label.field-lbl {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        input[type="text"], input[type="number"], input[type="url"], input[type="tel"], select {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-page);
+            font-size: 13px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            background: #fff;
+            border-color: var(--accent-blue);
+        }
+
+        .img-source-box {
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tabs-mini {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: 8px;
+        }
+
+        .tabs-mini button {
+            padding: 4px 10px;
+            font-size: 11px;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .tabs-mini button.active {
+            background: #fff;
+            color: var(--text-main);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .preview-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+
+        .preview-strip img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        /* Drawer */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(2px);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .drawer-panel {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .drawer-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .drawer-footer {
+            padding: 16px;
+            background: var(--bg-page);
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nudge-card {
+            background: var(--accent-blue-bg);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #1e3a8a;
+        }
+
+        .nudge-bar-bg {
+            height: 6px;
+            background: #bfdbfe;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .nudge-bar-fill {
+            height: 100%;
+            background: var(--accent-blue);
+            transition: width 0.25s ease;
+        }
+
+        /* Toast */
+        #toast-box {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            left: 18px;
+            max-width: 380px;
+            margin-left: auto;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-msg {
+            background: var(--primary);
+            color: #fff;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast-msg.error {
+            background: #be123c;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-box"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <div class="brand-box" id="brand-secret-trigger" title="Garaje Diecast 1:64">
+                <div class="brand-badge mono">1:64</div>
+                <div>
+                    <div class="brand-title">Garaje Diecast Showroom</div>
+                    <div class="brand-sub">Catálogo oficial • Escala 1:64 (MXN)</div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-toggle-mode" class="btn-header-ghost seller-only hidden" onclick="toggleMode()">
+                    <span id="mode-dot" class="status-dot dot-green"></span>
+                    <span id="mode-text">Modo Vendedor</span>
+                </button>
+
+                <button id="btn-toggle-dash" class="btn-header-ghost seller-only hidden" onclick="toggleDashboard()">
+                    <span>Dashboard</span>
+                </button>
+
+                <button id="btn-open-contact" class="btn-header-ghost seller-only hidden" onclick="openContactModal()">
+                    <span>Contacto y Pago</span>
+                </button>
+
+                <button id="btn-open-add" class="btn-blue seller-only hidden" onclick="openCarModal()">
+                    <span>+ Guardar Carro</span>
+                </button>
+
+                <button class="btn-primary" style="background:#ffffff; color:#0f172a;" onclick="toggleCartDrawer()">
+                    <span>Mi Pedido</span>
+                    <span id="cart-badge" class="badge-count mono">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Principal Ejecutivo -->
+    <section class="hero-banner">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-eyebrow">
+                    <span class="status-dot dot-green"></span>
+                    <span>Catálogo Verificado • Piezas en Blíster Sellado</span>
+                </div>
+                <h1 class="hero-headline">Coleccionables Diecast 1:64 listos para entrega inmediata</h1>
+                <p class="hero-desc">
+                    Selecciona tus modelos favoritos de Hot Wheels y Matchbox, arma tu lote con descuento automático y aparta directo por WhatsApp sin intermediarios.
+                </p>
+                <div class="hero-pills">
+                    <span class="hero-pill">✓ Entrega directa en punto acordado</span>
+                    <span class="hero-pill">✓ -$5 MXN c/u al llevar 2 o más</span>
+                    <span class="hero-pill">✓ Pago en efectivo o transferencia SPEI</span>
+                </div>
+            </div>
+
+            <div class="hero-stats-card">
+                <div class="hero-stat-item">
+                    <div id="hero-stat-avail" class="hero-stat-num mono">7</div>
+                    <div class="hero-stat-lbl">Piezas disponibles hoy</div>
+                </div>
+                <div class="hero-stat-item">
+                    <div id="hero-stat-min-price" class="hero-stat-num mono" style="color:#34d399;">$55</div>
+                    <div class="hero-stat-lbl">Precio desde (MXN)</div>
+                </div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-num mono" style="color:#60a5fa;">-$5 c/u</div>
+                    <div class="hero-stat-lbl">Descuento llevando 2+</div>
+                </div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-num mono" style="color:#fbbf24;">1:64</div>
+                    <div class="hero-stat-lbl">Blíster original cerrado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- MÓDULO VENDEDOR: KPIs + DASHBOARD DE VENTAS Y APARTADOS -->
+        <section id="vendor-section" class="seller-only hidden" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Ingresos Vendidos</div>
+                    <div class="kpi-row">
+                        <span id="kpi-revenue" class="kpi-value mono">$0</span>
+                        <span id="kpi-sold-pieces" class="kpi-pill pill-blue mono">0 pzas</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card highlight">
+                    <div class="kpi-label" style="color: #065f46;">Ganancia Neta Real</div>
+                    <div class="kpi-row">
+                        <span id="kpi-profit" class="kpi-value mono" style="color: #059669;">$0</span>
+                        <span id="kpi-margin" class="kpi-pill pill-emerald mono">0% margen</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Apartados Activos</div>
+                    <div class="kpi-row">
+                        <span id="kpi-reserved-count" class="kpi-value mono" style="color: #d97706;">0</span>
+                        <span id="kpi-reserved-value" class="kpi-pill pill-amber mono">$0 por cobrar</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Tasa de Cierre de Apartados</div>
+                    <div class="kpi-row">
+                        <span id="kpi-close-rate" class="kpi-value mono">—</span>
+                        <span id="kpi-close-detail" class="kpi-pill pill-slate">Sin cierres aún</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Detallado del Dashboard -->
+            <div id="dashboard-panel" class="card-panel">
+                <div class="dash-header">
+                    <div>
+                        <div class="dash-title">
+                            <span>Embudo de Conversión y Control de Apartados</span>
+                            <span class="kpi-pill pill-slate mono">En vivo</span>
+                        </div>
+                        <div class="dash-sub">Mide cuántas piezas tienes en mesa, cuáles están separadas y cuánto de lo apartado se concreta en venta.</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn-blue" onclick="openExportGitHubModal()">Exportar para GitHub</button>
+                        <button class="btn-outline" onclick="exportBackupJSON()">Respaldar JSON</button>
+                        <button class="btn-rose-soft" onclick="resetSalesMetrics()">Limpiar historial</button>
+                        <button class="btn-subtle" onclick="resetAllDefault()">Restablecer base</button>
+                    </div>
+                </div>
+
+                <!-- Barra Visual del Embudo -->
+                <div class="funnel-box">
+                    <div class="funnel-top">
+                        <span>Flujo de Inventario (Disponible → Apartado → Vendido)</span>
+                        <span id="funnel-total-lbl" class="mono" style="color: var(--text-muted);">0 piezas totales</span>
+                    </div>
+                    <div class="funnel-bar-track">
+                        <div id="bar-avail" class="seg-avail" style="width: 100%;"></div>
+                        <div id="bar-res" class="seg-res" style="width: 0%;"></div>
+                        <div id="bar-sold" class="seg-sold" style="width: 0%;"></div>
+                    </div>
+                    <div class="funnel-legend">
+                        <div class="legend-item">
+                            <span style="color: #2563eb; font-weight: 700;">● Disponibles en mesa</span>
+                            <strong id="leg-avail" class="mono">0 pzas ($0)</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span style="color: #d97706; font-weight: 700;">● Apartados pendientes</span>
+                            <strong id="leg-res" class="mono">0 pzas ($0)</strong>
+                        </div>
+                        <div class="legend-item">
+                            <span style="color: #059669; font-weight: 700;">● Vendidos cerrados</span>
+                            <strong id="leg-sold" class="mono">0 pzas ($0)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listas: Apartados Activos e Historial de Ventas -->
+                <div class="dash-columns">
+                    <div class="sub-box">
+                        <div class="sub-box-head">
+                            <span>Apartados Pendientes (Por Cobrar)</span>
+                            <span id="badge-pending-res" class="kpi-pill pill-amber mono">0</span>
+                        </div>
+                        <div id="list-active-reservations" class="scroll-list"></div>
+                    </div>
+
+                    <div class="sub-box">
+                        <div class="sub-box-head">
+                            <span>Historial de Ventas y Movimientos</span>
+                            <span id="badge-sales-count" class="kpi-pill pill-emerald mono">0</span>
+                        </div>
+                        <div id="list-sales-history" class="scroll-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Contacto, Entregas y Transferencia CLABE -->
+        <section class="card-panel contact-bar">
+            <div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                    <span class="kpi-pill pill-blue mono">ENTREGAS Y CONTACTO</span>
+                    <span id="display-delivery" style="font-size: 13px; font-weight: 600;">Entregas en FIME / CU entre semana • Domingos en puesto</span>
+                </div>
+                <div id="social-buttons-row" class="social-row"></div>
+            </div>
+
+            <div class="transfer-box">
+                <div>
+                    <div style="font-size: 12px; font-weight: 700;">
+                        <span id="display-bank">Transferencia SPEI</span> •
+                        <span id="display-beneficiary" style="font-weight: 500; color: var(--text-muted);">Configura tu cuenta</span>
+                    </div>
+                    <div id="display-clabe" class="mono" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                        Sin CLABE o tarjeta guardada aún
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="copyClabeToClipboard()">
+                    <span>Copiar CLABE / Cuenta</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Buscador y Filtros -->
+        <section class="filter-bar">
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" class="search-input" placeholder="Buscar modelo, color o serie..." oninput="renderCatalog()">
+            </div>
+
+            <div class="filter-pills" id="filter-pills">
+                <button class="filter-pill active" data-filter="ALL" onclick="setFilter('ALL')">Todos</button>
+                <button class="filter-pill" data-filter="AVAILABLE" onclick="setFilter('AVAILABLE')">Disponibles</button>
+                <button class="filter-pill" data-filter="HOT" onclick="setFilter('HOT')">🔥 Más buscados</button>
+                <button class="filter-pill" data-filter="Hot Wheels" onclick="setFilter('Hot Wheels')">Hot Wheels</button>
+                <button class="filter-pill" data-filter="Matchbox" onclick="setFilter('Matchbox')">Matchbox</button>
+            </div>
+        </section>
+
+        <!-- Catálogo de Carritos -->
+        <section id="catalog-grid" class="catalog-grid"></section>
+
+        <div id="empty-catalog" class="card-panel hidden" style="text-align: center; padding: 36px 16px;">
+            <div style="font-weight: 700; font-size: 15px;">No hay piezas que coincidan con tu búsqueda</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Prueba limpiando el filtro o agrega un carrito nuevo.</div>
+        </div>
+    </main>
+
+    <!-- MODAL: AGREGAR / EDITAR CARRO -->
+    <div id="car-modal" class="overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="car-modal-title">Guardar Carro en Inventario</h2>
+                <button class="btn-subtle" onclick="closeCarModal()">✕</button>
+            </div>
+
+            <form id="car-form" class="modal-body" onsubmit="handleSaveCar(event)">
+                <input type="hidden" id="field-id">
+
+                <div class="form-grid">
+                    <div class="span-2">
+                        <label class="field-lbl">Modelo del Carro *</label>
+                        <input type="text" id="field-name" required placeholder="Ej. Honda Civic Custom o Pagani Utopia">
+                    </div>
+
+                    <div>
+                        <label class="field-lbl">Marca *</label>
+                        <select id="field-brand">
+                            <option value="Hot Wheels">Hot Wheels</option>
+                            <option value="Matchbox">Matchbox</option>
+                            <option value="Maisto">Maisto</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-lbl">Variante de Color *</label>
+                        <input type="text" id="field-color" required placeholder="Ej. Azul / Rojo #22">
+                    </div>
+
+                    <div class="span-2">
+                        <label class="field-lbl">Serie / Línea</label>
+                        <input type="text" id="field-series" placeholder="Ej. HW Reverse Rake (5/5)">
+                    </div>
+
+                    <div>
+                        <label class="field-lbl">Precio Venta (MXN) *</label>
+                        <input type="number" id="field-price" required min="1" step="1" placeholder="60">
+                    </div>
+
+                    <div>
+                        <label class="field-lbl">Costo Compra (MXN)</label>
+                        <input type="number" id="field-cost" min="0" step="1" value="40" placeholder="40">
+                    </div>
+
+                    <div>
+                        <label class="field-lbl">Piezas Disponibles (Stock) *</label>
+                        <input type="number" id="field-stock" required min="0" step="1" value="1">
+                    </div>
+
+                    <div>
+                        <label class="field-lbl">Color Ilustración</label>
+                        <select id="field-accent">
+                            <option value="#2563eb">Azul</option>
+                            <option value="#ef4444">Rojo</option>
+                            <option value="#1e293b">Negro / Grafito</option>
+                            <option value="#f8fafc">Blanco / Plata</option>
+                            <option value="#f97316">Naranja</option>
+                            <option value="#10b981">Verde</option>
+                            <option value="#eab308">Amarillo / Dorado</option>
+                        </select>
+                    </div>
+
+                    <div class="span-2" style="background: var(--accent-amber-bg); border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                        <div>
+                            <div style="font-size: 12px; font-weight: 700; color: #92400e;">🔥 Etiqueta "Más buscado"</div>
+                            <div style="font-size: 11px; color: #b45309;">Destaca este modelo como pieza caliente en Vista Cliente.</div>
+                        </div>
+                        <input type="checkbox" id="field-hot" style="width: 18px; height: 18px; cursor: pointer;">
+                    </div>
+
+                    <!-- Fuente de Imagen: Subir Archivo/Cámara o Pegar URL -->
+                    <div class="span-2 img-source-box">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="font-size: 11px; font-weight: 700;">Imagen del Carro (Opcional)</span>
+                            <div class="tabs-mini">
+                                <button type="button" id="tab-file" class="active" onclick="switchImgTab('file')">Subir Foto / Cámara</button>
+                                <button type="button" id="tab-url" onclick="switchImgTab('url')">Pegar URL</button>
+                            </div>
+                        </div>
+
+                        <div id="box-img-file">
+                            <input type="file" id="field-file" accept="image/*" capture="environment" onchange="handleFileChange(event)">
+                        </div>
+
+                        <div id="box-img-url" class="hidden">
+                            <input type="url" id="field-url" placeholder="https://ejemplo.com/carrito.jpg" oninput="handleUrlChange(this.value)">
+                        </div>
+
+                        <div id="img-preview-box" class="preview-strip hidden">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img id="img-preview" src="" alt="Vista previa" onerror="handlePreviewBroken()">
+                                <span id="img-preview-text" style="font-size: 11px; font-weight: 600;">Imagen lista</span>
+                            </div>
+                            <button type="button" class="btn-rose-soft" onclick="clearModalImage()">Quitar</button>
+                        </div>
+                        <input type="hidden" id="field-image-final">
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+                    <button type="button" class="btn-outline" onclick="closeCarModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Pieza</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CONTACTO Y TRANSFERENCIA -->
+    <div id="contact-modal" class="overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2>Configurar Contacto, Redes y CLABE</h2>
+                <button class="btn-subtle" onclick="closeContactModal()">✕</button>
+            </div>
+
+            <form class="modal-body" onsubmit="handleSaveContact(event)">
+                <div class="form-grid">
+                    <div>
+                        <label class="field-lbl">WhatsApp (con lada 52)</label>
+                        <input type="tel" id="cfg-whatsapp" placeholder="528112345678">
+                    </div>
+                    <div>
+                        <label class="field-lbl">Instagram (usuario o URL)</label>
+                        <input type="text" id="cfg-instagram" placeholder="@garaje_diecast_mty">
+                    </div>
+                    <div class="span-2">
+                        <label class="field-lbl">Facebook / Marketplace (URL)</label>
+                        <input type="text" id="cfg-facebook" placeholder="https://facebook.com/tu.perfil">
+                    </div>
+                    <div class="span-2">
+                        <label class="field-lbl">Punto y Horario de Entrega</label>
+                        <input type="text" id="cfg-delivery" placeholder="Entregas en FIME / CU entre semana • Domingos en puesto">
+                    </div>
+                    <div>
+                        <label class="field-lbl">Banco (Transferencia)</label>
+                        <input type="text" id="cfg-bank" placeholder="Nu / BBVA / Mercado Pago">
+                    </div>
+                    <div>
+                        <label class="field-lbl">Beneficiario</label>
+                        <input type="text" id="cfg-beneficiary" placeholder="Tu nombre o alias">
+                    </div>
+                    <div class="span-2">
+                        <label class="field-lbl">CLABE Interbancaria o Tarjeta (16-18 dígitos)</label>
+                        <input type="text" id="cfg-clabe" class="mono" placeholder="012345678901234567">
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+                    <button type="button" class="btn-outline" onclick="closeContactModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Configuración</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EXPORTAR CÓDIGO ACTUALIZADO PARA GITHUB PAGES -->
+    <div id="github-export-modal" class="overlay hidden">
+        <div class="modal-card" style="max-width: 620px;">
+            <div class="modal-head">
+                <h2>Publicar Cambios en GitHub Pages</h2>
+                <button class="btn-subtle" onclick="closeExportGitHubModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 12.5px; color: var(--text-muted);">
+                    Como GitHub Pages es estático, los cambios que haces en tu navegador viven en tu teléfono. Descarga el archivo <strong>index.html</strong> ya actualizado con tus carros, precios, fotos y CLABE actuales y súbelo a tu repositorio para que <strong>todos tus clientes los vean</strong>.
+                </p>
+
+                <div>
+                    <label class="field-lbl">Bloque de datos actualizado (INITIAL_CARS + DEFAULT_CONTACT)</label>
+                    <textarea id="github-export-code" class="mono" rows="9" readonly style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-page); font-size:11px; resize:vertical;"></textarea>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+                    <button type="button" class="btn-outline" onclick="closeExportGitHubModal()">Cerrar</button>
+                    <button type="button" class="btn-subtle" onclick="copyGitHubSnippet()">Copiar solo el bloque JS</button>
+                    <button type="button" class="btn-primary" onclick="downloadUpdatedIndexHtml()">Descargar index.html listo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER: CARRITO / PEDIDO -->
+    <div id="cart-drawer" class="drawer-overlay hidden" onclick="if(event.target === this) toggleCartDrawer()">
+        <aside class="drawer-panel">
+            <div class="modal-head">
+                <div>
+                    <h2>Pedido / Apartado</h2>
+                    <div style="font-size: 11px; color: var(--text-muted);">Descuento automático de $5 MXN c/u al llevar 2+</div>
+                </div>
+                <button class="btn-subtle" onclick="toggleCartDrawer()">✕</button>
+            </div>
+
+            <div id="cart-items-list" class="drawer-items"></div>
+
+            <div class="drawer-footer">
+                <!-- Barra psicológica de incentivo por lote -->
+                <div class="nudge-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+                        <span id="nudge-label">¡Agrega 2 carritos para ahorrar $5 MXN por pieza!</span>
+                        <span id="nudge-counter" class="mono">0/2</span>
+                    </div>
+                    <div class="nudge-bar-bg">
+                        <div id="nudge-fill" class="nudge-bar-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div style="font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
+                    <div style="display: flex; justify-content: space-between; color: var(--text-muted);">
+                        <span>Subtotal (<span id="cart-pieces-lbl">0</span> piezas)</span>
+                        <span id="cart-subtotal-lbl" class="mono">$0 MXN</span>
+                    </div>
+                    <div id="cart-discount-line" class="hidden" style="display: flex; justify-content: space-between; color: var(--accent-emerald); font-weight: 600;">
+                        <span>Descuento por lote ($5 c/u)</span>
+                        <span id="cart-discount-lbl" class="mono">-$0 MXN</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--border);">
+                        <span>Total a pagar</span>
+                        <span id="cart-total-lbl" class="mono" style="color: var(--accent-blue);">$0 MXN</span>
+                    </div>
+                </div>
+
+                <button class="btn-emerald" style="width: 100%; padding: 11px;" onclick="sendOrderWhatsApp()">
+                    <span>Enviar Pedido por WhatsApp</span>
+                </button>
+
+                <div id="drawer-seller-btns" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <button class="btn-amber-soft" onclick="checkoutCart('RESERVE')">Marcar Apartados</button>
+                    <button class="btn-primary" onclick="checkoutCart('SELL')">Cerrar Venta</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. ESTADO Y DATOS INICIALES (7 Carritos precargados)
+        // =========================================================================
+        const KEYS = {
+            INVENTORY: 'diecast_v3_inventory',
+            RESERVATIONS: 'diecast_v3_reservations',
+            SALES: 'diecast_v3_sales',
+            STATS: 'diecast_v3_stats',
+            CONTACT: 'diecast_v3_contact'
+        };
+
+        const INITIAL_CARS = [
+            {
+                id: 'car-civic-custom',
+                name: 'Hot Wheels Honda Civic Custom',
+                brand: 'Hot Wheels',
+                series: 'HW Reverse Rake (5/5)',
+                color: 'Azul / Rojo #22',
+                price: 65,
+                cost: 40,
+                stock: 1,
+                isHot: true,
+                accent: '#2563eb',
+                image: ''
+            },
+            {
+                id: 'car-buick-riviera',
+                name: "Hot Wheels '66 Buick Riviera",
+                brand: 'Hot Wheels',
+                series: 'HW Modified (2/5)',
+                color: 'Negro',
+                price: 60,
+                cost: 40,
+                stock: 1,
+                isHot: true,
+                accent: '#1e293b',
+                image: ''
+            },
+            {
+                id: 'car-alfa-giulia',
+                name: 'Hot Wheels Alfa Romeo Giulia TI Super',
+                brand: 'Hot Wheels',
+                series: 'Compact Kings (7/10)',
+                color: 'Rojo Candy',
+                price: 55,
+                cost: 40,
+                stock: 1,
+                isHot: false,
+                accent: '#ef4444',
+                image: ''
+            },
+            {
+                id: 'car-dream-mobile',
+                name: 'Hot Wheels Mattel Dream Mobile',
+                brand: 'Hot Wheels',
+                series: 'HW Celebration Racers (6/10)',
+                color: 'Rojo 80 Aniversario',
+                price: 55,
+                cost: 40,
+                stock: 1,
+                isHot: false,
+                accent: '#ef4444',
+                image: ''
+            },
+            {
+                id: 'car-mclaren-solus',
+                name: 'Hot Wheels McLaren Solus GT',
+                brand: 'Hot Wheels',
+                series: 'HW Modified',
+                color: 'Azul Oscuro',
+                price: 55,
+                cost: 40,
+                stock: 1,
+                isHot: false,
+                accent: '#1d4ed8',
+                image: ''
+            },
+            {
+                id: 'car-porsche-cayenne',
+                name: 'Matchbox Porsche Cayenne Turbo',
+                brand: 'Matchbox',
+                series: 'Matchbox Mainline (27/100)',
+                color: 'Blanco',
+                price: 55,
+                cost: 40,
+                stock: 1,
+                isHot: true,
+                accent: '#f8fafc',
+                image: ''
+            },
+            {
+                id: 'car-porsche-macan',
+                name: 'Matchbox 2022 Porsche Macan',
+                brand: 'Matchbox',
+                series: 'Matchbox Mainline (11/100)',
+                color: 'Naranja',
+                price: 55,
+                cost: 40,
+                stock: 1,
+                isHot: true,
+                accent: '#f97316',
+                image: ''
+            }
+        ];
+
+        const DEFAULT_CONTACT = {
+            whatsapp: '',
+            instagram: '',
+            facebook: '',
+            delivery: 'Entregas en FIME / CU entre semana • Domingos en puesto',
+            bank: 'Transferencia SPEI',
+            beneficiary: 'Garaje Diecast MTY',
+            clabe: ''
+        };
+
+        let inventory = [];
+        let reservations = []; // { id, carId, carName, color, qty, price, cost, createdAt }
+        let salesHistory = []; // { id, carName, color, qty, revenue, profit, date }
+        let funnelCounters = { convertedReservations: 0, canceledReservations: 0 };
+        let contactInfo = { ...DEFAULT_CONTACT };
+        let cart = []; // { carId, qty }
+
+        let isAdminUnlocked = false;
+        let isVendorMode = false;
+        let showDashboard = true;
+        let activeFilter = 'ALL';
+
+        // =========================================================================
+        // 2. INICIALIZACIÓN, CANDADO ADMIN Y PERSISTENCIA
+        // =========================================================================
+        function checkAdminAccess() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('admin') === 'reiz2026') {
+                localStorage.setItem('diecast_admin_unlocked', 'true');
+            }
+            isAdminUnlocked = localStorage.getItem('diecast_admin_unlocked') === 'true';
+            isVendorMode = isAdminUnlocked;
+        }
+
+        function setupSecretAdminTap() {
+            const trigger = document.getElementById('brand-secret-trigger');
+            if (!trigger) return;
+            let taps = 0;
+            let timer = null;
+            trigger.addEventListener('click', () => {
+                taps++;
+                clearTimeout(timer);
+                timer = setTimeout(() => { taps = 0; }, 1200);
+                if (taps >= 5) {
+                    taps = 0;
+                    isAdminUnlocked = !isAdminUnlocked;
+                    localStorage.setItem('diecast_admin_unlocked', isAdminUnlocked ? 'true' : 'false');
+                    isVendorMode = isAdminUnlocked;
+                    applyAdminVisibility();
+                    renderAll();
+                    showToast(isAdminUnlocked ? 'Modo Vendedor desbloqueado' : 'Modo Vendedor bloqueado');
+                }
+            });
+        }
+
+        function applyAdminVisibility() {
+            document.querySelectorAll('.seller-only').forEach(el => {
+                el.classList.toggle('hidden', !isAdminUnlocked);
+            });
+            const vendorSec = document.getElementById('vendor-section');
+            if (vendorSec) {
+                vendorSec.classList.toggle('hidden', !(isAdminUnlocked && isVendorMode));
+            }
+        }
+
+        function initApp() {
+            checkAdminAccess();
+            setupSecretAdminTap();
+            try {
+                const rawInv = localStorage.getItem(KEYS.INVENTORY);
+                inventory = rawInv ? JSON.parse(rawInv) : JSON.parse(JSON.stringify(INITIAL_CARS));
+
+                const rawRes = localStorage.getItem(KEYS.RESERVATIONS);
+                reservations = rawRes ? JSON.parse(rawRes) : [];
+
+                const rawSales = localStorage.getItem(KEYS.SALES);
+                salesHistory = rawSales ? JSON.parse(rawSales) : [];
+
+                const rawStats = localStorage.getItem(KEYS.STATS);
+                if (rawStats) {
+                    funnelCounters = { ...funnelCounters, ...JSON.parse(rawStats) };
+                }
+
+                const rawContact = localStorage.getItem(KEYS.CONTACT);
+                if (rawContact) {
+                    contactInfo = { ...DEFAULT_CONTACT, ...JSON.parse(rawContact) };
+                }
+            } catch (err) {
+                inventory = JSON.parse(JSON.stringify(INITIAL_CARS));
+            }
+            applyAdminVisibility();
+            saveAll();
+            renderAll();
+        }
+
+        function saveAll() {
+            try {
+                localStorage.setItem(KEYS.INVENTORY, JSON.stringify(inventory));
+                localStorage.setItem(KEYS.RESERVATIONS, JSON.stringify(reservations));
+                localStorage.setItem(KEYS.SALES, JSON.stringify(salesHistory));
+                localStorage.setItem(KEYS.STATS, JSON.stringify(funnelCounters));
+                localStorage.setItem(KEYS.CONTACT, JSON.stringify(contactInfo));
+            } catch (e) {
+                showToast('Aviso: espacio local lleno, intenta usar URL en lugar de fotos muy pesadas.', true);
+            }
+        }
+
+        function renderAll() {
+            updateHeroStats();
+            renderDashboard();
+            renderContactBar();
+            renderCatalog();
+            renderCart();
+        }
+
+        function updateHeroStats() {
+            const totalAvail = inventory.reduce((s, c) => s + Number(c.stock || 0), 0);
+            const availPrices = inventory.filter(c => c.stock > 0).map(c => Number(c.price || 0));
+            const minPrice = availPrices.length > 0 ? Math.min(...availPrices) : 0;
+
+            const statAvailEl = document.getElementById('hero-stat-avail');
+            const statMinEl = document.getElementById('hero-stat-min-price');
+            if (statAvailEl) statAvailEl.textContent = totalAvail;
+            if (statMinEl) statMinEl.textContent = minPrice > 0 ? `$${minPrice}` : '—';
+        }
+
+        // =========================================================================
+        // 3. DASHBOARD DE VENTAS Y APARTADOS (MODO VENDEDOR)
+        // =========================================================================
+        function toggleMode() {
+            if (!isAdminUnlocked) return;
+            isVendorMode = !isVendorMode;
+            const dot = document.getElementById('mode-dot');
+            const text = document.getElementById('mode-text');
+            const vendorSec = document.getElementById('vendor-section');
+            const btnDash = document.getElementById('btn-toggle-dash');
+            const btnContact = document.getElementById('btn-open-contact');
+            const btnAdd = document.getElementById('btn-open-add');
+            const drawerSellerBtns = document.getElementById('drawer-seller-btns');
+
+            if (isVendorMode) {
+                dot.className = 'status-dot dot-green';
+                text.textContent = 'Modo Vendedor';
+                vendorSec.classList.remove('hidden');
+                btnDash.classList.remove('hidden');
+                btnContact.classList.remove('hidden');
+                btnAdd.classList.remove('hidden');
+                drawerSellerBtns.classList.remove('hidden');
+                showToast('Modo Vendedor activo');
+            } else {
+                dot.className = 'status-dot dot-blue';
+                text.textContent = 'Vista Cliente';
+                vendorSec.classList.add('hidden');
+                btnDash.classList.add('hidden');
+                btnContact.classList.add('hidden');
+                btnAdd.classList.add('hidden');
+                drawerSellerBtns.classList.add('hidden');
+                showToast('Vista Cliente activa');
+            }
+            renderCatalog();
+        }
+
+        function toggleDashboard() {
+            showDashboard = !showDashboard;
+            document.getElementById('dashboard-panel').classList.toggle('hidden', !showDashboard);
+        }
+
+        function renderDashboard() {
+            const totalRevenue = salesHistory.reduce((s, x) => s + Number(x.revenue || 0), 0);
+            const totalProfit = salesHistory.reduce((s, x) => s + Number(x.profit || 0), 0);
+            const totalSoldQty = salesHistory.reduce((s, x) => s + Number(x.qty || 0), 0);
+            const marginPct = totalRevenue > 0 ? Math.round((totalProfit / totalRevenue) * 100) : 0;
+
+            const activeResQty = reservations.reduce((s, r) => s + Number(r.qty || 0), 0);
+            const activeResVal = reservations.reduce((s, r) => s + (Number(r.price || 0) * Number(r.qty || 0)), 0);
+
+            const availQty = inventory.reduce((s, c) => s + Number(c.stock || 0), 0);
+            const availVal = inventory.reduce((s, c) => s + (Number(c.price || 0) * Number(c.stock || 0)), 0);
+
+            document.getElementById('kpi-revenue').textContent = `$${totalRevenue}`;
+            document.getElementById('kpi-sold-pieces').textContent = `${totalSoldQty} pzas`;
+            document.getElementById('kpi-profit').textContent = `$${totalProfit}`;
+            document.getElementById('kpi-margin').textContent = `${marginPct}% margen`;
+            document.getElementById('kpi-reserved-count').textContent = activeResQty;
+            document.getElementById('kpi-reserved-value').textContent = `$${activeResVal} por cobrar`;
+
+            const resolvedRes = funnelCounters.convertedReservations + funnelCounters.canceledReservations;
+            const rateEl = document.getElementById('kpi-close-rate');
+            const detailEl = document.getElementById('kpi-close-detail');
+            if (resolvedRes > 0) {
+                const pct = Math.round((funnelCounters.convertedReservations / resolvedRes) * 100);
+                rateEl.textContent = `${pct}%`;
+                detailEl.textContent = `${funnelCounters.convertedReservations}/${resolvedRes} cobrados`;
+            } else if (activeResQty > 0) {
+                rateEl.textContent = 'En curso';
+                detailEl.textContent = `${activeResQty} pendientes`;
+            } else {
+                rateEl.textContent = '—';
+                detailEl.textContent = 'Sin cierres aún';
+            }
+
+            // Embudo visual
+            const totalFlow = availQty + activeResQty + totalSoldQty;
+            document.getElementById('funnel-total-lbl').textContent = `${totalFlow} piezas totales`;
+            const pAvail = totalFlow > 0 ? (availQty / totalFlow) * 100 : 100;
+            const pRes = totalFlow > 0 ? (activeResQty / totalFlow) * 100 : 0;
+            const pSold = totalFlow > 0 ? (totalSoldQty / totalFlow) * 100 : 0;
+
+            document.getElementById('bar-avail').style.width = `${pAvail}%`;
+            document.getElementById('bar-res').style.width = `${pRes}%`;
+            document.getElementById('bar-sold').style.width = `${pSold}%`;
+
+            document.getElementById('leg-avail').textContent = `${availQty} pzas ($${availVal})`;
+            document.getElementById('leg-res').textContent = `${activeResQty} pzas ($${activeResVal})`;
+            document.getElementById('leg-sold').textContent = `${totalSoldQty} pzas ($${totalRevenue})`;
+
+            // Lista de Apartados Activos
+            const resListEl = document.getElementById('list-active-reservations');
+            document.getElementById('badge-pending-res').textContent = activeResQty;
+            if (reservations.length === 0) {
+                resListEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">No hay apartados pendientes por cobrar.</div>`;
+            } else {
+                resListEl.innerHTML = reservations.map(r => `
+                    <div class="list-row">
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.qty}x ${r.carName}</div>
+                            <div style="font-size:11px; color:var(--text-muted);">${r.color} • <span class="mono" style="color:#b45309; font-weight:700;">$${r.price * r.qty} MXN</span></div>
+                        </div>
+                        <div style="display:flex; gap:5px; shrink:0;">
+                            <button class="btn-emerald" style="padding:5px 8px; font-size:11px;" onclick="collectReservation('${r.id}')">Cobrar Venta</button>
+                            <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="releaseReservation('${r.id}')">Liberar</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Historial de Ventas
+            const salesListEl = document.getElementById('list-sales-history');
+            document.getElementById('badge-sales-count').textContent = salesHistory.length;
+            if (salesHistory.length === 0) {
+                salesListEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">Aún no has registrado ventas hoy.</div>`;
+            } else {
+                salesListEl.innerHTML = salesHistory.slice(0, 15).map(s => `
+                    <div class="list-row">
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.qty}x ${s.carName}</div>
+                            <div style="font-size:11px; color:var(--text-muted);">${s.date} • Utilidad: <span class="mono" style="color:#059669; font-weight:700;">+$${s.profit}</span></div>
+                        </div>
+                        <div class="mono" style="font-weight:700; color:#059669;">+$${s.revenue}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // =========================================================================
+        // 4. ACCIONES DE VENTA, APARTADO Y LIBERACIÓN
+        // =========================================================================
+        function reserveUnit(carId, qty = 1) {
+            const car = inventory.find(c => c.id === carId);
+            if (!car || car.stock < qty) return;
+
+            car.stock -= qty;
+            reservations.unshift({
+                id: 'res-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+                carId: car.id,
+                carName: car.name,
+                color: car.color,
+                qty: qty,
+                price: Number(car.price),
+                cost: Number(car.cost || 0),
+                createdAt: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            syncCartWithStock();
+            saveAll();
+            renderAll();
+            showToast(`Apartado registrado: ${qty}x ${car.name}`);
+        }
+
+        function sellUnitDirect(carId, qty = 1, customUnitPrice = null) {
+            const car = inventory.find(c => c.id === carId);
+            if (!car || car.stock < qty) return;
+
+            const unitPrice = customUnitPrice !== null ? customUnitPrice : Number(car.price);
+            const unitCost = Number(car.cost || 0);
+            const revenue = unitPrice * qty;
+            const profit = (unitPrice - unitCost) * qty;
+
+            car.stock -= qty;
+            salesHistory.unshift({
+                id: 'sale-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+                carName: car.name,
+                color: car.color,
+                qty: qty,
+                revenue: revenue,
+                profit: profit,
+                date: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            syncCartWithStock();
+            saveAll();
+            renderAll();
+            showToast(`Venta cerrada: +$${revenue} MXN (Utilidad: +$${profit})`);
+        }
+
+        function collectReservation(resId) {
+            const idx = reservations.findIndex(r => r.id === resId);
+            if (idx === -1) return;
+            const res = reservations[idx];
+
+            const revenue = res.price * res.qty;
+            const profit = (res.price - res.cost) * res.qty;
+
+            salesHistory.unshift({
+                id: 'sale-' + Date.now(),
+                carName: `${res.carName} (Apartado)`,
+                color: res.color,
+                qty: res.qty,
+                revenue: revenue,
+                profit: profit,
+                date: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            funnelCounters.convertedReservations += res.qty;
+            reservations.splice(idx, 1);
+            saveAll();
+            renderAll();
+            showToast(`¡Apartado cobrado! +$${revenue} MXN registrados.`);
+        }
+
+        function releaseReservation(resId) {
+            const idx = reservations.findIndex(r => r.id === resId);
+            if (idx === -1) return;
+            const res = reservations[idx];
+
+            const car = inventory.find(c => c.id === res.carId);
+            if (car) {
+                car.stock += res.qty;
+            }
+            funnelCounters.canceledReservations += res.qty;
+            reservations.splice(idx, 1);
+            saveAll();
+            renderAll();
+            showToast(`Apartado liberado: ${res.qty}x ${res.carName} regresó a disponible.`);
+        }
+
+        function addStockOne(carId) {
+            const car = inventory.find(c => c.id === carId);
+            if (!car) return;
+            car.stock += 1;
+            saveAll();
+            renderAll();
+            showToast(`+1 pieza agregada a ${car.name}`);
+        }
+
+        function deleteCar(carId) {
+            inventory = inventory.filter(c => c.id !== carId);
+            cart = cart.filter(i => i.carId !== carId);
+            saveAll();
+            renderAll();
+            showToast('Pieza eliminada del inventario');
+        }
+
+        function resetSalesMetrics() {
+            salesHistory = [];
+            funnelCounters = { convertedReservations: 0, canceledReservations: 0 };
+            saveAll();
+            renderAll();
+            showToast('Historial de ventas y contadores limpios');
+        }
+
+        function resetAllDefault() {
+            inventory = JSON.parse(JSON.stringify(INITIAL_CARS));
+            reservations = [];
+            salesHistory = [];
+            funnelCounters = { convertedReservations: 0, canceledReservations: 0 };
+            cart = [];
+            saveAll();
+            renderAll();
+            showToast('Inventario restablecido a los 7 carritos iniciales');
+        }
+
+        function exportBackupJSON() {
+            const payload = { inventory, reservations, salesHistory, funnelCounters, contactInfo };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `respaldo_diecast_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Archivo JSON de respaldo descargado');
+        }
+
+        function buildGitHubDataBlock() {
+            const cleanInventory = inventory.map(c => ({
+                id: c.id,
+                name: c.name,
+                brand: c.brand,
+                series: c.series || '',
+                color: c.color,
+                price: Number(c.price),
+                cost: Number(c.cost || 0),
+                stock: Number(c.stock || 0),
+                isHot: Boolean(c.isHot),
+                accent: c.accent || '#2563eb',
+                image: c.image || ''
+            }));
+            return `const INITIAL_CARS = ${JSON.stringify(cleanInventory, null, 12)};\n\n        const DEFAULT_CONTACT = ${JSON.stringify(contactInfo, null, 12)};`;
+        }
+
+        function openExportGitHubModal() {
+            document.getElementById('github-export-code').value = buildGitHubDataBlock();
+            document.getElementById('github-export-modal').classList.remove('hidden');
+        }
+
+        function closeExportGitHubModal() {
+            document.getElementById('github-export-modal').classList.add('hidden');
+        }
+
+        function copyGitHubSnippet() {
+            const ta = document.getElementById('github-export-code');
+            ta.select();
+            document.execCommand('copy');
+            showToast('Bloque JS copiado al portapapeles');
+        }
+
+        function downloadUpdatedIndexHtml() {
+            const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const replacementBlock = buildGitHubDataBlock();
+            const pattern = /const INITIAL_CARS = \[[\s\S]*?\];\s*const DEFAULT_CONTACT = \{[\s\S]*?\};/;
+            const updatedHtml = pattern.test(docHtml) ? docHtml.replace(pattern, replacementBlock) : docHtml;
+
+            const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('index.html actualizado descargado; súbelo a GitHub');
+        }
+
+        // =========================================================================
+        // 5. CATÁLOGO CON SVG AUTO-GENERADO Y DISPARADORES PSICOLÓGICOS
+        // =========================================================================
+        function setFilter(filterKey) {
+            activeFilter = filterKey;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filterKey);
+            });
+            renderCatalog();
+        }
+
+        function buildCarSVG(car) {
+            const fill = car.accent || '#2563eb';
+            const isSUV = /cayenne|macan/i.test(car.name);
+            const bodyPath = isSUV
+                ? 'M22 52 H198 C203 52 206 48 206 43 V35 C206 30 202 27 195 26 L168 23 L142 10 H62 L38 25 L18 29 C13 31 11 35 11 41 C11 48 15 52 22 52 Z'
+                : 'M20 53 H200 C205 53 208 49 208 44 V39 C208 35 203 32 196 31 L164 26 L134 12 C128 9 121 8 114 8 H76 C68 8 60 11 54 16 L35 30 L17 34 C12 36 10 40 10 45 C10 50 14 53 20 53 Z';
+
+            return `
+                <svg width="168" height="66" viewBox="0 0 220 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="110" cy="64" rx="88" ry="5" fill="#cbd5e1"/>
+                    <path d="${bodyPath}" fill="${fill}" stroke="#0f172a" stroke-width="2.2"/>
+                    <path d="M64 26 L76 14 H126 L146 26 H64 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+                    <circle cx="56" cy="53" r="13.5" fill="#0f172a"/>
+                    <circle cx="56" cy="53" r="6" fill="#cbd5e1"/>
+                    <circle cx="164" cy="53" r="13.5" fill="#0f172a"/>
+                    <circle cx="164" cy="53" r="6" fill="#cbd5e1"/>
+                </svg>
+            `;
+        }
+
+        function handleImgFallback(imgEl, carId) {
+            const car = inventory.find(c => c.id === carId);
+            if (!car) return;
+            imgEl.remove();
+            const stage = document.getElementById(`svg-stage-${carId}`);
+            if (stage) stage.innerHTML = buildCarSVG(car);
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const emptyBox = document.getElementById('empty-catalog');
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const list = inventory.filter(car => {
+                if (activeFilter === 'AVAILABLE' && car.stock <= 0) return false;
+                if (activeFilter === 'HOT' && !car.isHot) return false;
+                if ((activeFilter === 'Hot Wheels' || activeFilter === 'Matchbox') && car.brand !== activeFilter) return false;
+
+                if (q) {
+                    const hay = `${car.name} ${car.color} ${car.series} ${car.brand}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            grid.innerHTML = list.map(car => {
+                const reservedCount = reservations
+                    .filter(r => r.carId === car.id)
+                    .reduce((s, r) => s + Number(r.qty || 0), 0);
+
+                const inCart = cart.find(i => i.carId === car.id);
+                const cartQty = inCart ? inCart.qty : 0;
+                const available = car.stock > 0;
+                const unitMargin = Number(car.price) - Number(car.cost || 0);
+
+                // Disparadores psicológicos dinámicos
+                let triggersHtml = '';
+                if (car.stock === 1) {
+                    triggersHtml += `<span class="badge-urgent">¡Última pieza disponible!</span>`;
+                } else if (car.stock === 2 || car.stock === 3) {
+                    triggersHtml += `<span class="badge-low-stock">¡Solo quedan ${car.stock} disponibles!</span>`;
+                }
+                if (car.isHot && available) {
+                    triggersHtml += `<span class="badge-hot">🔥 Más buscado</span>`;
+                }
+                if (reservedCount > 0 && available) {
+                    triggersHtml += `<span class="badge-social-res">⚡ Alguien ya apartó uno hoy</span>`;
+                }
+
+                const sellerSection = isVendorMode ? `
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$${car.cost || 0}</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$${unitMargin} MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" ${!available ? 'disabled' : ''} onclick="reserveUnit('${car.id}', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" ${!available ? 'disabled' : ''} onclick="sellUnitDirect('${car.id}', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('${car.id}')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('${car.id}')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('${car.id}')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="car-card ${!available ? 'sold-out' : ''}">
+                        <div>
+                            <div class="card-media">
+                                ${car.image ? `<img src="${car.image}" alt="${car.name}" onerror="handleImgFallback(this, '${car.id}')">` : ''}
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">${car.brand.toUpperCase()}</span>
+                                    <span class="media-tag mono">${car.stock} ${car.stock === 1 ? 'PIEZA' : 'PIEZAS'}</span>
+                                </div>
+                                <div id="svg-stage-${car.id}" class="svg-stage">
+                                    ${!car.image ? buildCarSVG(car) : ''}
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">${car.name}</div>
+                                        <div class="card-series">${car.series || 'Escala 1:64 • Blíster sellado'}</div>
+                                    </div>
+                                    <span class="kpi-pill ${available ? 'pill-emerald' : 'pill-slate'}">
+                                        ${available ? 'Disponible' : 'Agotado'}
+                                    </span>
+                                </div>
+
+                                ${triggersHtml ? `<div class="urgency-row">${triggersHtml}</div>` : ''}
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:${car.accent || '#2563eb'};"></span>
+                                        ${car.color}
+                                    </span>
+                                    <span class="chip mono">Stock: ${car.stock}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$${car.price} <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    ${available ? `
+                                        <button class="btn-emerald-soft" onclick="openSingleWhatsApp('${car.id}')">WhatsApp</button>
+                                        <button class="${cartQty > 0 ? 'btn-blue' : 'btn-primary'}" ${cartQty >= car.stock ? 'disabled' : ''} onclick="addToCart('${car.id}')">
+                                            ${cartQty > 0 ? `Pedido (${cartQty}/${car.stock}) +` : '+ Pedir'}
+                                        </button>
+                                    ` : `
+                                        <button class="btn-subtle" disabled>Agotado</button>
+                                    `}
+                                </div>
+                            </div>
+                            ${sellerSection}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. CARRITO DE PEDIDO Y DESCUENTO POR LOTE
+        // =========================================================================
+        function toggleCartDrawer() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+            renderCart();
+        }
+
+        function syncCartWithStock() {
+            cart = cart.map(item => {
+                const car = inventory.find(c => c.id === item.carId);
+                if (!car || car.stock <= 0) return null;
+                return { carId: item.carId, qty: Math.min(item.qty, car.stock) };
+            }).filter(Boolean);
+        }
+
+        function addToCart(carId) {
+            const car = inventory.find(c => c.id === carId);
+            if (!car || car.stock <= 0) return;
+
+            const existing = cart.find(i => i.carId === carId);
+            if (existing) {
+                if (existing.qty < car.stock) {
+                    existing.qty += 1;
+                    showToast(`Agregado: ${car.name} (${existing.qty}/${car.stock})`);
+                }
+            } else {
+                cart.push({ carId, qty: 1 });
+                showToast(`Agregado al pedido: ${car.name}`);
+            }
+            renderAll();
+        }
+
+        function changeCartQty(carId, delta) {
+            const car = inventory.find(c => c.id === carId);
+            const item = cart.find(i => i.carId === carId);
+            if (!car || !item) return;
+
+            const next = item.qty + delta;
+            if (next <= 0) {
+                cart = cart.filter(i => i.carId !== carId);
+            } else if (next <= car.stock) {
+                item.qty = next;
+            }
+            renderAll();
+        }
+
+        function getCartTotals() {
+            const items = cart.map(entry => {
+                const car = inventory.find(c => c.id === entry.carId);
+                return car ? { car, qty: entry.qty } : null;
+            }).filter(Boolean);
+
+            const totalQty = items.reduce((s, x) => s + x.qty, 0);
+            const subtotal = items.reduce((s, x) => s + (Number(x.car.price) * x.qty), 0);
+            const discount = totalQty >= 2 ? totalQty * 5 : 0;
+            const total = Math.max(0, subtotal - discount);
+
+            return { items, totalQty, subtotal, discount, total };
+        }
+
+        function renderCart() {
+            const { items, totalQty, subtotal, discount, total } = getCartTotals();
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-pieces-lbl').textContent = totalQty;
+            document.getElementById('cart-subtotal-lbl').textContent = `$${subtotal} MXN`;
+            document.getElementById('cart-total-lbl').textContent = `$${total} MXN`;
+
+            const discLine = document.getElementById('cart-discount-line');
+            if (discount > 0) {
+                discLine.classList.remove('hidden');
+                document.getElementById('cart-discount-lbl').textContent = `-$${discount} MXN`;
+            } else {
+                discLine.classList.add('hidden');
+            }
+
+            // Barra de progreso dinámica para incentivo por lote
+            const nudgeLbl = document.getElementById('nudge-label');
+            const nudgeCnt = document.getElementById('nudge-counter');
+            const nudgeFill = document.getElementById('nudge-fill');
+
+            if (totalQty === 0) {
+                nudgeLbl.textContent = '¡Agrega 2 carritos para desbloquear $5 MXN de descuento c/u!';
+                nudgeCnt.textContent = '0/2';
+                nudgeFill.style.width = '0%';
+            } else if (totalQty === 1) {
+                nudgeLbl.textContent = '¡Te falta solo 1 carrito más para ahorrar $10 MXN en tu lote!';
+                nudgeCnt.textContent = '1/2';
+                nudgeFill.style.width = '50%';
+            } else {
+                nudgeLbl.textContent = `¡Descuento por lote desbloqueado! Ahorras $${discount} MXN`;
+                nudgeCnt.textContent = `${totalQty} pzas`;
+                nudgeFill.style.width = '100%';
+            }
+
+            const listEl = document.getElementById('cart-items-list');
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div style="text-align:center; padding:36px 16px; border:1px dashed var(--border-strong); border-radius:12px; color:var(--text-muted); font-size:12px;">
+                        Tu pedido está vacío. Agrega carritos desde el catálogo.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = items.map(({ car, qty }) => `
+                <div class="list-row">
+                    <div style="min-width:0; flex:1;">
+                        <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${car.name}</div>
+                        <div style="font-size:11px; color:var(--text-muted);">${car.color} • $${car.price} c/u</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <button class="btn-subtle" style="padding:4px 8px;" onclick="changeCartQty('${car.id}', -1)">-</button>
+                        <span class="mono" style="font-weight:700; min-width:16px; text-align:center;">${qty}</span>
+                        <button class="btn-subtle" style="padding:4px 8px;" ${qty >= car.stock ? 'disabled' : ''} onclick="changeCartQty('${car.id}', 1)">+</button>
+                        <span class="mono" style="font-weight:700; color:var(--accent-blue); min-width:46px; text-align:right;">$${car.price * qty}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkoutCart(mode) {
+            const { items, totalQty } = getCartTotals();
+            if (items.length === 0) {
+                showToast('El pedido está vacío', true);
+                return;
+            }
+
+            const discountPerUnit = totalQty >= 2 ? 5 : 0;
+
+            items.forEach(({ car, qty }) => {
+                if (mode === 'RESERVE') {
+                    reserveUnit(car.id, qty);
+                } else {
+                    const effectivePrice = Math.max(0, Number(car.price) - discountPerUnit);
+                    sellUnitDirect(car.id, qty, effectivePrice);
+                }
+            });
+
+            cart = [];
+            saveAll();
+            renderAll();
+            toggleCartDrawer();
+        }
+
+        // =========================================================================
+        // 7. WHATSAPP, REDES Y COPIADO DE CLABE
+        // =========================================================================
+        function buildWhatsAppLink(message) {
+            const cleanPhone = (contactInfo.whatsapp || '').replace(/\D/g, '');
+            const encoded = encodeURIComponent(message);
+            return cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+        }
+
+        function openSingleWhatsApp(carId) {
+            const car = inventory.find(c => c.id === carId);
+            if (!car) return;
+            const msg = `¡Qué onda! Me interesa apartar este carrito:\n• ${car.name} (${car.color})\n• Precio: $${car.price} MXN\n¿Lo tienes disponible?`;
+            window.open(buildWhatsAppLink(msg), '_blank', 'noopener,noreferrer');
+        }
+
+        function sendOrderWhatsApp() {
+            const { items, totalQty, subtotal, discount, total } = getCartTotals();
+            if (items.length === 0) {
+                showToast('Agrega al menos 1 carrito al pedido primero', true);
+                return;
+            }
+            const lines = items.map(({ car, qty }) => `• ${qty}x ${car.name} (${car.color}) — $${car.price * qty} MXN`);
+            let msg = `¡Qué onda! Te paso mi pedido de carritos 1:64:\n\n${lines.join('\n')}\n\n`;
+            if (discount > 0) {
+                msg += `Subtotal (${totalQty} pzas): $${subtotal} MXN\nDescuento por lote: -$${discount} MXN\n`;
+            }
+            msg += `Total a pagar: $${total} MXN`;
+            window.open(buildWhatsAppLink(msg), '_blank', 'noopener,noreferrer');
+        }
+
+        function renderContactBar() {
+            document.getElementById('display-delivery').textContent = contactInfo.delivery || DEFAULT_CONTACT.delivery;
+            document.getElementById('display-bank').textContent = contactInfo.bank || 'Transferencia SPEI';
+            document.getElementById('display-beneficiary').textContent = contactInfo.beneficiary || 'Garaje Diecast';
+
+            const clabeClean = (contactInfo.clabe || '').trim();
+            document.getElementById('display-clabe').textContent = clabeClean
+                ? clabeClean
+                : 'Configura tu CLABE en "Contacto y Pago"';
+
+            const row = document.getElementById('social-buttons-row');
+            let html = `<button class="btn-emerald-soft" onclick="window.open(buildWhatsAppLink('Hola, vi tu catálogo de Diecast 1:64 y me gustaría preguntar por disponibilidad.'), '_blank', 'noopener,noreferrer')">WhatsApp Directo</button>`;
+
+            if (contactInfo.instagram && contactInfo.instagram.trim()) {
+                const igRaw = contactInfo.instagram.trim();
+                const igUrl = igRaw.startsWith('http') ? igRaw : `https://instagram.com/${igRaw.replace(/^@/, '')}`;
+                html += `<a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>`;
+            }
+
+            if (contactInfo.facebook && contactInfo.facebook.trim()) {
+                const fbRaw = contactInfo.facebook.trim();
+                const fbUrl = fbRaw.startsWith('http') ? fbRaw : `https://facebook.com/${fbRaw}`;
+                html += `<a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>`;
+            }
+
+            row.innerHTML = html;
+        }
+
+        function copyClabeToClipboard() {
+            const clabe = (contactInfo.clabe || '').trim();
+            if (!clabe) {
+                showToast('Aún no has guardado una CLABE o tarjeta en "Contacto y Pago"', true);
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = clabe;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(`CLABE / Cuenta copiada: ${clabe}`);
+        }
+
+        function openContactModal() {
+            document.getElementById('cfg-whatsapp').value = contactInfo.whatsapp || '';
+            document.getElementById('cfg-instagram').value = contactInfo.instagram || '';
+            document.getElementById('cfg-facebook').value = contactInfo.facebook || '';
+            document.getElementById('cfg-delivery').value = contactInfo.delivery || '';
+            document.getElementById('cfg-bank').value = contactInfo.bank || '';
+            document.getElementById('cfg-beneficiary').value = contactInfo.beneficiary || '';
+            document.getElementById('cfg-clabe').value = contactInfo.clabe || '';
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        function handleSaveContact(e) {
+            e.preventDefault();
+            contactInfo = {
+                whatsapp: document.getElementById('cfg-whatsapp').value.trim(),
+                instagram: document.getElementById('cfg-instagram').value.trim(),
+                facebook: document.getElementById('cfg-facebook').value.trim(),
+                delivery: document.getElementById('cfg-delivery').value.trim() || DEFAULT_CONTACT.delivery,
+                bank: document.getElementById('cfg-bank').value.trim() || 'Transferencia SPEI',
+                beneficiary: document.getElementById('cfg-beneficiary').value.trim() || 'Garaje Diecast',
+                clabe: document.getElementById('cfg-clabe').value.trim()
+            };
+            saveAll();
+            renderContactBar();
+            closeContactModal();
+            showToast('Datos de contacto y transferencia guardados');
+        }
+
+        // =========================================================================
+        // 8. MODAL AGREGAR / EDITAR CARRO (SOPORTE ARCHIVO/CÁMARA O URL)
+        // =========================================================================
+        function switchImgTab(tab) {
+            document.getElementById('tab-file').classList.toggle('active', tab === 'file');
+            document.getElementById('tab-url').classList.toggle('active', tab === 'url');
+            document.getElementById('box-img-file').classList.toggle('hidden', tab !== 'file');
+            document.getElementById('box-img-url').classList.toggle('hidden', tab !== 'url');
+        }
+
+        function showModalPreview(src, label) {
+            const box = document.getElementById('img-preview-box');
+            const img = document.getElementById('img-preview');
+            const txt = document.getElementById('img-preview-text');
+            if (src) {
+                img.src = src;
+                txt.textContent = label || 'Vista previa lista';
+                box.classList.remove('hidden');
+            } else {
+                img.src = '';
+                box.classList.add('hidden');
+            }
+        }
+
+        function handlePreviewBroken() {
+            document.getElementById('img-preview-text').textContent = 'Enlace inválido (usará ilustración automática)';
+        }
+
+        function handleUrlChange(val) {
+            const trimmed = val.trim();
+            document.getElementById('field-image-final').value = trimmed;
+            showModalPreview(trimmed, 'URL de imagen cargada');
+        }
+
+        function handleFileChange(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 600;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById('field-image-final').value = dataUrl;
+                    showModalPreview(dataUrl, file.name);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearModalImage() {
+            document.getElementById('field-image-final').value = '';
+            document.getElementById('field-file').value = '';
+            document.getElementById('field-url').value = '';
+            showModalPreview('', '');
+        }
+
+        function openCarModal(carId = null) {
+            document.getElementById('car-form').reset();
+            clearModalImage();
+            switchImgTab('file');
+            document.getElementById('field-id').value = '';
+            document.getElementById('field-cost').value = 40;
+            document.getElementById('field-stock').value = 1;
+
+            if (carId) {
+                const car = inventory.find(c => c.id === carId);
+                if (!car) return;
+                document.getElementById('car-modal-title').textContent = 'Editar Pieza del Inventario';
+                document.getElementById('field-id').value = car.id;
+                document.getElementById('field-name').value = car.name;
+                document.getElementById('field-brand').value = car.brand;
+                document.getElementById('field-color').value = car.color;
+                document.getElementById('field-series').value = car.series || '';
+                document.getElementById('field-price').value = car.price;
+                document.getElementById('field-cost').value = car.cost ?? 40;
+                document.getElementById('field-stock').value = car.stock;
+                document.getElementById('field-accent').value = car.accent || '#2563eb';
+                document.getElementById('field-hot').checked = Boolean(car.isHot);
+
+                if (car.image) {
+                    document.getElementById('field-image-final').value = car.image;
+                    if (car.image.startsWith('http')) {
+                        switchImgTab('url');
+                        document.getElementById('field-url').value = car.image;
+                        showModalPreview(car.image, 'URL guardada');
+                    } else {
+                        showModalPreview(car.image, 'Foto guardada');
+                    }
+                }
+            } else {
+                document.getElementById('car-modal-title').textContent = 'Guardar Carro en Inventario';
+            }
+
+            document.getElementById('car-modal').classList.remove('hidden');
+        }
+
+        function closeCarModal() {
+            document.getElementById('car-modal').classList.add('hidden');
+        }
+
+        function handleSaveCar(e) {
+            e.preventDefault();
+            const id = document.getElementById('field-id').value;
+            const data = {
+                id: id || 'car-' + Date.now(),
+                name: document.getElementById('field-name').value.trim(),
+                brand: document.getElementById('field-brand').value,
+                color: document.getElementById('field-color').value.trim(),
+                series: document.getElementById('field-series').value.trim(),
+                price: Math.max(1, Number(document.getElementById('field-price').value)),
+                cost: Math.max(0, Number(document.getElementById('field-cost').value) || 0),
+                stock: Math.max(0, Number(document.getElementById('field-stock').value) || 0),
+                accent: document.getElementById('field-accent').value,
+                isHot: document.getElementById('field-hot').checked,
+                image: document.getElementById('field-image-final').value.trim()
+            };
+
+            if (id) {
+                const idx = inventory.findIndex(c => c.id === id);
+                if (idx !== -1) inventory[idx] = data;
+                showToast(`"${data.name}" actualizado`);
+            } else {
+                inventory.unshift(data);
+                showToast(`"${data.name}" guardado (${data.stock} pzas)`);
+            }
+
+            syncCartWithStock();
+            saveAll();
+            closeCarModal();
+            renderAll();
+        }
+
+        // =========================================================================
+        // 9. NOTIFICACIONES TOAST
+        // =========================================================================
+        function showToast(text, isError = false) {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = `toast-msg ${isError ? 'error' : ''}`;
+            el.textContent = text;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
