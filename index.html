@@ -2410,5 +2410,44 @@
 
         window.onload = initApp;
     </script>
+    <script>
+  // Bloqueo de Modo Vendedor por defecto para clientes
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const isAdminUrl = params.get('admin') === 'reiz2026'; // Cambia 'reiz2026' por tu clave
+    const isAdminSaved = localStorage.getItem('diecast_admin_unlocked') === 'true';
+
+    if (isAdminUrl) {
+      localStorage.setItem('diecast_admin_unlocked', 'true');
+    }
+
+    const canAccessSeller = isAdminUrl || isAdminSaved;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Oculta cualquier botón o pestaña que cambie a Modo Vendedor si no está desbloqueado
+      if (!canAccessSeller) {
+        document.querySelectorAll('[data-mode="seller"], #sellerModeBtn, #btnSellerMode, .seller-only').forEach(el => {
+          el.style.display = 'none';
+        });
+      }
+
+      // Atajo oculto: 5 clics/toques rápidos en el encabezado (h1) desbloquean el Modo Vendedor en tu cel
+      const titleEl = document.querySelector('h1');
+      let taps = 0;
+      let tapTimer = null;
+      if (titleEl) {
+        titleEl.addEventListener('click', () => {
+          taps++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { taps = 0; }, 1200);
+          if (taps >= 5) {
+            localStorage.setItem('diecast_admin_unlocked', 'true');
+            location.reload();
+          }
+        });
+      }
+    });
+  })();
+</script>
 </body>
 </html>
