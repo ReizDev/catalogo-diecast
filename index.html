@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diecast Store & Dashboard 1:64 | Venta Directa</title>
+    <title>Diecast Store &amp; Dashboard 1:64 | Venta Directa</title>
     <style>
         :root {
             --bg-page: #f8fafc;
@@ -1134,20 +1133,20 @@
             </div>
 
             <div class="header-actions">
-                <button id="btn-toggle-mode" class="btn-header-ghost seller-only hidden" onclick="toggleMode()">
+                <button id="btn-toggle-mode" class="btn-header-ghost seller-only" onclick="toggleMode()">
                     <span id="mode-dot" class="status-dot dot-green"></span>
                     <span id="mode-text">Modo Vendedor</span>
                 </button>
 
-                <button id="btn-toggle-dash" class="btn-header-ghost seller-only hidden" onclick="toggleDashboard()">
+                <button id="btn-toggle-dash" class="btn-header-ghost seller-only" onclick="toggleDashboard()">
                     <span>Dashboard</span>
                 </button>
 
-                <button id="btn-open-contact" class="btn-header-ghost seller-only hidden" onclick="openContactModal()">
+                <button id="btn-open-contact" class="btn-header-ghost seller-only" onclick="openContactModal()">
                     <span>Contacto y Pago</span>
                 </button>
 
-                <button id="btn-open-add" class="btn-blue seller-only hidden" onclick="openCarModal()">
+                <button id="btn-open-add" class="btn-blue seller-only" onclick="openCarModal()">
                     <span>+ Guardar Carro</span>
                 </button>
 
@@ -1180,7 +1179,7 @@
 
             <div class="hero-stats-card">
                 <div class="hero-stat-item">
-                    <div id="hero-stat-avail" class="hero-stat-num mono">7</div>
+                    <div id="hero-stat-avail" class="hero-stat-num mono">9</div>
                     <div class="hero-stat-lbl">Piezas disponibles hoy</div>
                 </div>
                 <div class="hero-stat-item">
@@ -1202,7 +1201,7 @@
     <main class="container">
 
         <!-- MÓDULO VENDEDOR: KPIs + DASHBOARD DE VENTAS Y APARTADOS -->
-        <section id="vendor-section" class="seller-only hidden" style="display: flex; flex-direction: column; gap: 14px;">
+        <section id="vendor-section" class="seller-only" style="display: flex; flex-direction: column; gap: 14px;">
             <div class="kpi-grid">
                 <div class="kpi-card">
                     <div class="kpi-label">Ingresos Vendidos</div>
@@ -1223,16 +1222,16 @@
                 <div class="kpi-card">
                     <div class="kpi-label">Apartados Activos</div>
                     <div class="kpi-row">
-                        <span id="kpi-reserved-count" class="kpi-value mono" style="color: #d97706;">0</span>
-                        <span id="kpi-reserved-value" class="kpi-pill pill-amber mono">$0 por cobrar</span>
+                        <span id="kpi-reserved-count" class="kpi-value mono" style="color: #d97706;">4</span>
+                        <span id="kpi-reserved-value" class="kpi-pill pill-amber mono">$235 por cobrar</span>
                     </div>
                 </div>
 
                 <div class="kpi-card">
                     <div class="kpi-label">Tasa de Cierre de Apartados</div>
                     <div class="kpi-row">
-                        <span id="kpi-close-rate" class="kpi-value mono">—</span>
-                        <span id="kpi-close-detail" class="kpi-pill pill-slate">Sin cierres aún</span>
+                        <span id="kpi-close-rate" class="kpi-value mono">En curso</span>
+                        <span id="kpi-close-detail" class="kpi-pill pill-slate">4 pendientes</span>
                     </div>
                 </div>
             </div>
@@ -1259,21 +1258,21 @@
                 <div class="funnel-box">
                     <div class="funnel-top">
                         <span>Flujo de Inventario (Disponible → Apartado → Vendido)</span>
-                        <span id="funnel-total-lbl" class="mono" style="color: var(--text-muted);">0 piezas totales</span>
+                        <span id="funnel-total-lbl" class="mono" style="color: var(--text-muted);">13 piezas totales</span>
                     </div>
                     <div class="funnel-bar-track">
-                        <div id="bar-avail" class="seg-avail" style="width: 100%;"></div>
-                        <div id="bar-res" class="seg-res" style="width: 0%;"></div>
+                        <div id="bar-avail" class="seg-avail" style="width: 69.2308%;"></div>
+                        <div id="bar-res" class="seg-res" style="width: 30.7692%;"></div>
                         <div id="bar-sold" class="seg-sold" style="width: 0%;"></div>
                     </div>
                     <div class="funnel-legend">
                         <div class="legend-item">
                             <span style="color: #2563eb; font-weight: 700;">● Disponibles en mesa</span>
-                            <strong id="leg-avail" class="mono">0 pzas ($0)</strong>
+                            <strong id="leg-avail" class="mono">9 pzas ($495)</strong>
                         </div>
                         <div class="legend-item">
                             <span style="color: #d97706; font-weight: 700;">● Apartados pendientes</span>
-                            <strong id="leg-res" class="mono">0 pzas ($0)</strong>
+                            <strong id="leg-res" class="mono">4 pzas ($235)</strong>
                         </div>
                         <div class="legend-item">
                             <span style="color: #059669; font-weight: 700;">● Vendidos cerrados</span>
@@ -1287,9 +1286,42 @@
                     <div class="sub-box">
                         <div class="sub-box-head">
                             <span>Apartados Pendientes (Por Cobrar)</span>
-                            <span id="badge-pending-res" class="kpi-pill pill-amber mono">0</span>
+                            <span id="badge-pending-res" class="kpi-pill pill-amber mono">4</span>
                         </div>
-                        <div id="list-active-reservations" class="scroll-list"></div>
+                        <div id="list-active-reservations" class="scroll-list">
+                    <div class="list-row">
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">1x Hot Wheels '66 Buick Riviera</div>
+                            <div style="font-size:11px; color:var(--text-muted);">Negro • <span class="mono" style="color:#b45309; font-weight:700;">$60 MXN</span></div>
+                        </div>
+                        <div style="display:flex; gap:5px; shrink:0;">
+                            <button class="btn-emerald" style="padding:5px 8px; font-size:11px;" onclick="collectReservation('res-1797455672536-262')">Cobrar Venta</button>
+                            <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="releaseReservation('res-1797455672536-262')">Liberar</button>
+                        </div>
+                    </div>
+                
+                    <div class="list-row">
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">1x Hot Wheels Honda Civic Custom</div>
+                            <div style="font-size:11px; color:var(--text-muted);">Azul / Rojo #22 • <span class="mono" style="color:#b45309; font-weight:700;">$65 MXN</span></div>
+                        </div>
+                        <div style="display:flex; gap:5px; shrink:0;">
+                            <button class="btn-emerald" style="padding:5px 8px; font-size:11px;" onclick="collectReservation('res-1797455672534-530')">Cobrar Venta</button>
+                            <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="releaseReservation('res-1797455672534-530')">Liberar</button>
+                        </div>
+                    </div>
+                
+                    <div class="list-row">
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">2x Matchbox 2022 Porsche Macan</div>
+                            <div style="font-size:11px; color:var(--text-muted);">Naranja • <span class="mono" style="color:#b45309; font-weight:700;">$110 MXN</span></div>
+                        </div>
+                        <div style="display:flex; gap:5px; shrink:0;">
+                            <button class="btn-emerald" style="padding:5px 8px; font-size:11px;" onclick="collectReservation('res-1797455672528-431')">Cobrar Venta</button>
+                            <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="releaseReservation('res-1797455672528-431')">Liberar</button>
+                        </div>
+                    </div>
+                </div>
                     </div>
 
                     <div class="sub-box">
@@ -1297,7 +1329,7 @@
                             <span>Historial de Ventas y Movimientos</span>
                             <span id="badge-sales-count" class="kpi-pill pill-emerald mono">0</span>
                         </div>
-                        <div id="list-sales-history" class="scroll-list"></div>
+                        <div id="list-sales-history" class="scroll-list"><div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">Aún no has registrado ventas hoy.</div></div>
                     </div>
                 </div>
             </div>
@@ -1310,18 +1342,16 @@
                     <span class="kpi-pill pill-blue mono">ENTREGAS Y CONTACTO</span>
                     <span id="display-delivery" style="font-size: 13px; font-weight: 600;">Entregas en FIME / CU entre semana • Domingos en puesto</span>
                 </div>
-                <div id="social-buttons-row" class="social-row"></div>
+                <div id="social-buttons-row" class="social-row"><button class="btn-emerald-soft" onclick="window.open(buildWhatsAppLink('Hola, vi tu catálogo de Diecast 1:64 y me gustaría preguntar por disponibilidad.'), '_blank', 'noopener,noreferrer')">WhatsApp Directo</button></div>
             </div>
 
             <div class="transfer-box">
                 <div>
                     <div style="font-size: 12px; font-weight: 700;">
                         <span id="display-bank">Transferencia SPEI</span> •
-                        <span id="display-beneficiary" style="font-weight: 500; color: var(--text-muted);">Configura tu cuenta</span>
+                        <span id="display-beneficiary" style="font-weight: 500; color: var(--text-muted);">Garaje Diecast MTY</span>
                     </div>
-                    <div id="display-clabe" class="mono" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-                        Sin CLABE o tarjeta guardada aún
-                    </div>
+                    <div id="display-clabe" class="mono" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Configura tu CLABE en "Contacto y Pago"</div>
                 </div>
                 <button class="btn-primary" onclick="copyClabeToClipboard()">
                     <span>Copiar CLABE / Cuenta</span>
@@ -1346,7 +1376,519 @@
         </section>
 
         <!-- Catálogo de Carritos -->
-        <section id="catalog-grid" class="catalog-grid"></section>
+        <section id="catalog-grid" class="catalog-grid">
+                    <article class="car-card sold-out">
+                        <div>
+                            <div class="card-media">
+                                <img src="https://www.hlj.com/productimages/mtr/mtrjfn58-9866_0.jpg" alt="Hot Wheels Honda Civic Custom" onerror="handleImgFallback(this, 'car-civic-custom')">
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">HOT WHEELS</span>
+                                    <span class="media-tag mono">0 PIEZAS</span>
+                                </div>
+                                <div id="svg-stage-car-civic-custom" class="svg-stage">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">Hot Wheels Honda Civic Custom</div>
+                                        <div class="card-series">HW Reverse Rake (5/5)</div>
+                                    </div>
+                                    <span class="kpi-pill pill-slate">
+                                        Agotado
+                                    </span>
+                                </div>
+
+                                
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:#2563eb;"></span>
+                                        Azul / Rojo #22
+                                    </span>
+                                    <span class="chip mono">Stock: 0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$65 <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    
+                                        <button class="btn-subtle" disabled="">Agotado</button>
+                                    
+                                </div>
+                            </div>
+                            
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$40</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$25 MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" disabled="" onclick="reserveUnit('car-civic-custom', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" disabled="" onclick="sellUnitDirect('car-civic-custom', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('car-civic-custom')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('car-civic-custom')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('car-civic-custom')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </article>
+                
+                    <article class="car-card sold-out">
+                        <div>
+                            <div class="card-media">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcmaVg7zguMrPDHgwufmWmdXvEWRZ9ztCTo1zyUSs76yDto356sfg4PKo&amp;s=10" alt="Hot Wheels '66 Buick Riviera" onerror="handleImgFallback(this, 'car-buick-riviera')">
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">HOT WHEELS</span>
+                                    <span class="media-tag mono">0 PIEZAS</span>
+                                </div>
+                                <div id="svg-stage-car-buick-riviera" class="svg-stage">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">Hot Wheels '66 Buick Riviera</div>
+                                        <div class="card-series">HW Modified (2/5)</div>
+                                    </div>
+                                    <span class="kpi-pill pill-slate">
+                                        Agotado
+                                    </span>
+                                </div>
+
+                                
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:#1e293b;"></span>
+                                        Negro
+                                    </span>
+                                    <span class="chip mono">Stock: 0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$60 <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    
+                                        <button class="btn-subtle" disabled="">Agotado</button>
+                                    
+                                </div>
+                            </div>
+                            
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$40</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$20 MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" disabled="" onclick="reserveUnit('car-buick-riviera', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" disabled="" onclick="sellUnitDirect('car-buick-riviera', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('car-buick-riviera')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('car-buick-riviera')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('car-buick-riviera')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </article>
+                
+                    <article class="car-card ">
+                        <div>
+                            <div class="card-media">
+                                <img src="https://http2.mlstatic.com/D_NQ_NP_864498-MLM99151121224_112025-O.webp" alt="Hot Wheels Alfa Romeo Giulia TI Super" onerror="handleImgFallback(this, 'car-alfa-giulia')">
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">HOT WHEELS</span>
+                                    <span class="media-tag mono">1 PIEZA</span>
+                                </div>
+                                <div id="svg-stage-car-alfa-giulia" class="svg-stage">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">Hot Wheels Alfa Romeo Giulia TI Super</div>
+                                        <div class="card-series">Compact Kings (7/10)</div>
+                                    </div>
+                                    <span class="kpi-pill pill-emerald">
+                                        Disponible
+                                    </span>
+                                </div>
+
+                                <div class="urgency-row"><span class="badge-urgent">¡Última pieza disponible!</span></div>
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:#ef4444;"></span>
+                                        Rojo Candy
+                                    </span>
+                                    <span class="chip mono">Stock: 1</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$55 <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    
+                                        <button class="btn-emerald-soft" onclick="openSingleWhatsApp('car-alfa-giulia')">WhatsApp</button>
+                                        <button class="btn-primary" onclick="addToCart('car-alfa-giulia')">
+                                            + Pedir
+                                        </button>
+                                    
+                                </div>
+                            </div>
+                            
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$40</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$15 MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" onclick="reserveUnit('car-alfa-giulia', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" onclick="sellUnitDirect('car-alfa-giulia', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('car-alfa-giulia')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('car-alfa-giulia')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('car-alfa-giulia')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </article>
+                
+                    <article class="car-card ">
+                        <div>
+                            <div class="card-media">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQsW0u5frQ_xZc-uklezuu3M6QAVEzuek44_bzVblSmji-TBhMdOieNfdl&amp;s=10" alt="Hot Wheels Mattel Dream Mobile" onerror="handleImgFallback(this, 'car-dream-mobile')">
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">HOT WHEELS</span>
+                                    <span class="media-tag mono">1 PIEZA</span>
+                                </div>
+                                <div id="svg-stage-car-dream-mobile" class="svg-stage">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">Hot Wheels Mattel Dream Mobile</div>
+                                        <div class="card-series">HW Celebration Racers (6/10)</div>
+                                    </div>
+                                    <span class="kpi-pill pill-emerald">
+                                        Disponible
+                                    </span>
+                                </div>
+
+                                <div class="urgency-row"><span class="badge-urgent">¡Última pieza disponible!</span></div>
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:#ef4444;"></span>
+                                        Rojo 80 Aniversario
+                                    </span>
+                                    <span class="chip mono">Stock: 1</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$55 <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    
+                                        <button class="btn-emerald-soft" onclick="openSingleWhatsApp('car-dream-mobile')">WhatsApp</button>
+                                        <button class="btn-primary" onclick="addToCart('car-dream-mobile')">
+                                            + Pedir
+                                        </button>
+                                    
+                                </div>
+                            </div>
+                            
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$40</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$15 MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" onclick="reserveUnit('car-dream-mobile', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" onclick="sellUnitDirect('car-dream-mobile', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('car-dream-mobile')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('car-dream-mobile')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('car-dream-mobile')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </article>
+                
+                    <article class="car-card ">
+                        <div>
+                            <div class="card-media">
+                                <img src="https://m.media-amazon.com/images/I/81tgTcBXEqL.jpg" alt="Hot Wheels McLaren Solus GT" onerror="handleImgFallback(this, 'car-mclaren-solus')">
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">HOT WHEELS</span>
+                                    <span class="media-tag mono">1 PIEZA</span>
+                                </div>
+                                <div id="svg-stage-car-mclaren-solus" class="svg-stage">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">Hot Wheels McLaren Solus GT</div>
+                                        <div class="card-series">HW Modified</div>
+                                    </div>
+                                    <span class="kpi-pill pill-emerald">
+                                        Disponible
+                                    </span>
+                                </div>
+
+                                <div class="urgency-row"><span class="badge-urgent">¡Última pieza disponible!</span></div>
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:#2563eb;"></span>
+                                        Azul Oscuro
+                                    </span>
+                                    <span class="chip mono">Stock: 1</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$55 <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    
+                                        <button class="btn-emerald-soft" onclick="openSingleWhatsApp('car-mclaren-solus')">WhatsApp</button>
+                                        <button class="btn-primary" onclick="addToCart('car-mclaren-solus')">
+                                            + Pedir
+                                        </button>
+                                    
+                                </div>
+                            </div>
+                            
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$40</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$15 MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" onclick="reserveUnit('car-mclaren-solus', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" onclick="sellUnitDirect('car-mclaren-solus', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('car-mclaren-solus')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('car-mclaren-solus')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('car-mclaren-solus')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </article>
+                
+                    <article class="car-card ">
+                        <div>
+                            <div class="card-media">
+                                <img src="https://http2.mlstatic.com/D_NQ_NP_683628-MLM80379002525_112024-O.webp" alt="Matchbox Porsche Cayenne Turbo" onerror="handleImgFallback(this, 'car-porsche-cayenne')">
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">MATCHBOX</span>
+                                    <span class="media-tag mono">1 PIEZA</span>
+                                </div>
+                                <div id="svg-stage-car-porsche-cayenne" class="svg-stage">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">Matchbox Porsche Cayenne Turbo</div>
+                                        <div class="card-series">Matchbox Mainline (27/100)</div>
+                                    </div>
+                                    <span class="kpi-pill pill-emerald">
+                                        Disponible
+                                    </span>
+                                </div>
+
+                                <div class="urgency-row"><span class="badge-urgent">¡Última pieza disponible!</span><span class="badge-hot">🔥 Más buscado</span></div>
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:#f8fafc;"></span>
+                                        Blanco
+                                    </span>
+                                    <span class="chip mono">Stock: 1</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$55 <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    
+                                        <button class="btn-emerald-soft" onclick="openSingleWhatsApp('car-porsche-cayenne')">WhatsApp</button>
+                                        <button class="btn-primary" onclick="addToCart('car-porsche-cayenne')">
+                                            + Pedir
+                                        </button>
+                                    
+                                </div>
+                            </div>
+                            
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$40</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$15 MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" onclick="reserveUnit('car-porsche-cayenne', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" onclick="sellUnitDirect('car-porsche-cayenne', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('car-porsche-cayenne')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('car-porsche-cayenne')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('car-porsche-cayenne')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </article>
+                
+                    <article class="car-card ">
+                        <div>
+                            <div class="card-media">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKbzfUgctZC78ICugnEsEZaigWcx9xt1l4gfMe42D_kMbCY_AAJnow8c&amp;s=10" alt="Matchbox 2022 Porsche Macan" onerror="handleImgFallback(this, 'car-porsche-macan')">
+                                <div class="media-badges-top">
+                                    <span class="media-tag mono">MATCHBOX</span>
+                                    <span class="media-tag mono">5 PIEZAS</span>
+                                </div>
+                                <div id="svg-stage-car-porsche-macan" class="svg-stage">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-title-row">
+                                    <div>
+                                        <div class="card-title">Matchbox 2022 Porsche Macan</div>
+                                        <div class="card-series">Matchbox Mainline (11/100)</div>
+                                    </div>
+                                    <span class="kpi-pill pill-emerald">
+                                        Disponible
+                                    </span>
+                                </div>
+
+                                <div class="urgency-row"><span class="badge-social-res">⚡ Alguien ya apartó uno hoy</span></div>
+
+                                <div class="meta-chips">
+                                    <span class="chip">
+                                        <span class="color-swatch" style="background:#f97316;"></span>
+                                        Naranja
+                                    </span>
+                                    <span class="chip mono">Stock: 5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-action-row">
+                                <div>
+                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                                    <div class="price-tag mono">$55 <small>MXN</small></div>
+                                </div>
+
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    
+                                        <button class="btn-emerald-soft" onclick="openSingleWhatsApp('car-porsche-macan')">WhatsApp</button>
+                                        <button class="btn-primary" onclick="addToCart('car-porsche-macan')">
+                                            + Pedir
+                                        </button>
+                                    
+                                </div>
+                            </div>
+                            
+                    <div class="seller-box">
+                        <div class="seller-profit-line">
+                            <span>Costo: <strong class="mono">$40</strong></span>
+                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$15 MXN</strong></span>
+                        </div>
+                        <div class="seller-btns">
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" onclick="reserveUnit('car-porsche-macan', 1)">Apartar 1</button>
+                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" onclick="sellUnitDirect('car-porsche-macan', 1)">Vender 1</button>
+                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('car-porsche-macan')">+1 Stock</button>
+                            </div>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('car-porsche-macan')">Editar</button>
+                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('car-porsche-macan')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </article>
+                </section>
 
         <div id="empty-catalog" class="card-panel hidden" style="text-align: center; padding: 36px 16px;">
             <div style="font-weight: 700; font-size: 15px;">No hay piezas que coincidan con tu búsqueda</div>
@@ -1363,12 +1905,12 @@
             </div>
 
             <form id="car-form" class="modal-body" onsubmit="handleSaveCar(event)">
-                <input type="hidden" id="field-id">
+                <input type="hidden" id="field-id" value="car-porsche-cayenne">
 
                 <div class="form-grid">
                     <div class="span-2">
                         <label class="field-lbl">Modelo del Carro *</label>
-                        <input type="text" id="field-name" required placeholder="Ej. Honda Civic Custom o Pagani Utopia">
+                        <input type="text" id="field-name" required="" placeholder="Ej. Honda Civic Custom o Pagani Utopia">
                     </div>
 
                     <div>
@@ -1383,7 +1925,7 @@
 
                     <div>
                         <label class="field-lbl">Variante de Color *</label>
-                        <input type="text" id="field-color" required placeholder="Ej. Azul / Rojo #22">
+                        <input type="text" id="field-color" required="" placeholder="Ej. Azul / Rojo #22">
                     </div>
 
                     <div class="span-2">
@@ -1393,7 +1935,7 @@
 
                     <div>
                         <label class="field-lbl">Precio Venta (MXN) *</label>
-                        <input type="number" id="field-price" required min="1" step="1" placeholder="60">
+                        <input type="number" id="field-price" required="" min="1" step="1" placeholder="60">
                     </div>
 
                     <div>
@@ -1403,7 +1945,7 @@
 
                     <div>
                         <label class="field-lbl">Piezas Disponibles (Stock) *</label>
-                        <input type="number" id="field-stock" required min="0" step="1" value="1">
+                        <input type="number" id="field-stock" required="" min="0" step="1" value="1">
                     </div>
 
                     <div>
@@ -1448,11 +1990,11 @@
                         <div id="img-preview-box" class="preview-strip hidden">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <img id="img-preview" src="" alt="Vista previa" onerror="handlePreviewBroken()">
-                                <span id="img-preview-text" style="font-size: 11px; font-weight: 600;">Imagen lista</span>
+                                <span id="img-preview-text" style="font-size: 11px; font-weight: 600;">Enlace inválido (usará ilustración automática)</span>
                             </div>
                             <button type="button" class="btn-rose-soft" onclick="clearModalImage()">Quitar</button>
                         </div>
-                        <input type="hidden" id="field-image-final">
+                        <input type="hidden" id="field-image-final" value="https://http2.mlstatic.com/D_NQ_NP_683628-MLM80379002525_112024-O.webp">
                     </div>
                 </div>
 
@@ -1513,7 +2055,7 @@
     </div>
 
     <!-- MODAL: EXPORTAR CÓDIGO ACTUALIZADO PARA GITHUB PAGES -->
-    <div id="github-export-modal" class="overlay hidden">
+    <div id="github-export-modal" class="overlay">
         <div class="modal-card" style="max-width: 620px;">
             <div class="modal-head">
                 <h2>Publicar Cambios en GitHub Pages</h2>
@@ -1526,7 +2068,7 @@
 
                 <div>
                     <label class="field-lbl">Bloque de datos actualizado (INITIAL_CARS + DEFAULT_CONTACT)</label>
-                    <textarea id="github-export-code" class="mono" rows="9" readonly style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-page); font-size:11px; resize:vertical;"></textarea>
+                    <textarea id="github-export-code" class="mono" rows="9" readonly="" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-page); font-size:11px; resize:vertical;"></textarea>
                 </div>
 
                 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
@@ -1549,13 +2091,17 @@
                 <button class="btn-subtle" onclick="toggleCartDrawer()">✕</button>
             </div>
 
-            <div id="cart-items-list" class="drawer-items"></div>
+            <div id="cart-items-list" class="drawer-items">
+                    <div style="text-align:center; padding:36px 16px; border:1px dashed var(--border-strong); border-radius:12px; color:var(--text-muted); font-size:12px;">
+                        Tu pedido está vacío. Agrega carritos desde el catálogo.
+                    </div>
+                </div>
 
             <div class="drawer-footer">
                 <!-- Barra psicológica de incentivo por lote -->
                 <div class="nudge-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
-                        <span id="nudge-label">¡Agrega 2 carritos para ahorrar $5 MXN por pieza!</span>
+                        <span id="nudge-label">¡Agrega 2 carritos para desbloquear $5 MXN de descuento c/u!</span>
                         <span id="nudge-counter" class="mono">0/2</span>
                     </div>
                     <div class="nudge-bar-bg">
@@ -1570,7 +2116,7 @@
                     </div>
                     <div id="cart-discount-line" class="hidden" style="display: flex; justify-content: space-between; color: var(--accent-emerald); font-weight: 600;">
                         <span>Descuento por lote ($5 c/u)</span>
-                        <span id="cart-discount-lbl" class="mono">-$0 MXN</span>
+                        <span id="cart-discount-lbl" class="mono">-$10 MXN</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--border);">
                         <span>Total a pagar</span>
@@ -1582,7 +2128,7 @@
                     <span>Enviar Pedido por WhatsApp</span>
                 </button>
 
-                <div id="drawer-seller-btns" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div id="drawer-seller-btns" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;" class="">
                     <button class="btn-amber-soft" onclick="checkoutCart('RESERVE')">Marcar Apartados</button>
                     <button class="btn-primary" onclick="checkoutCart('SELL')">Cerrar Venta</button>
                 </div>
@@ -1603,108 +2149,108 @@
         };
 
         const INITIAL_CARS = [
-            {
-                id: 'car-civic-custom',
-                name: 'Hot Wheels Honda Civic Custom',
-                brand: 'Hot Wheels',
-                series: 'HW Reverse Rake (5/5)',
-                color: 'Azul / Rojo #22',
-                price: 65,
-                cost: 40,
-                stock: 1,
-                isHot: true,
-                accent: '#2563eb',
-                image: ''
-            },
-            {
-                id: 'car-buick-riviera',
-                name: "Hot Wheels '66 Buick Riviera",
-                brand: 'Hot Wheels',
-                series: 'HW Modified (2/5)',
-                color: 'Negro',
-                price: 60,
-                cost: 40,
-                stock: 1,
-                isHot: true,
-                accent: '#1e293b',
-                image: ''
-            },
-            {
-                id: 'car-alfa-giulia',
-                name: 'Hot Wheels Alfa Romeo Giulia TI Super',
-                brand: 'Hot Wheels',
-                series: 'Compact Kings (7/10)',
-                color: 'Rojo Candy',
-                price: 55,
-                cost: 40,
-                stock: 1,
-                isHot: false,
-                accent: '#ef4444',
-                image: ''
-            },
-            {
-                id: 'car-dream-mobile',
-                name: 'Hot Wheels Mattel Dream Mobile',
-                brand: 'Hot Wheels',
-                series: 'HW Celebration Racers (6/10)',
-                color: 'Rojo 80 Aniversario',
-                price: 55,
-                cost: 40,
-                stock: 1,
-                isHot: false,
-                accent: '#ef4444',
-                image: ''
-            },
-            {
-                id: 'car-mclaren-solus',
-                name: 'Hot Wheels McLaren Solus GT',
-                brand: 'Hot Wheels',
-                series: 'HW Modified',
-                color: 'Azul Oscuro',
-                price: 55,
-                cost: 40,
-                stock: 1,
-                isHot: false,
-                accent: '#1d4ed8',
-                image: ''
-            },
-            {
-                id: 'car-porsche-cayenne',
-                name: 'Matchbox Porsche Cayenne Turbo',
-                brand: 'Matchbox',
-                series: 'Matchbox Mainline (27/100)',
-                color: 'Blanco',
-                price: 55,
-                cost: 40,
-                stock: 1,
-                isHot: true,
-                accent: '#f8fafc',
-                image: ''
-            },
-            {
-                id: 'car-porsche-macan',
-                name: 'Matchbox 2022 Porsche Macan',
-                brand: 'Matchbox',
-                series: 'Matchbox Mainline (11/100)',
-                color: 'Naranja',
-                price: 55,
-                cost: 40,
-                stock: 1,
-                isHot: true,
-                accent: '#f97316',
-                image: ''
-            }
-        ];
+          {
+                    "id": "car-civic-custom",
+                    "name": "Hot Wheels Honda Civic Custom",
+                    "brand": "Hot Wheels",
+                    "series": "HW Reverse Rake (5/5)",
+                    "color": "Azul / Rojo #22",
+                    "price": 65,
+                    "cost": 40,
+                    "stock": 0,
+                    "isHot": true,
+                    "accent": "#2563eb",
+                    "image": "https://www.hlj.com/productimages/mtr/mtrjfn58-9866_0.jpg"
+          },
+          {
+                    "id": "car-buick-riviera",
+                    "name": "Hot Wheels '66 Buick Riviera",
+                    "brand": "Hot Wheels",
+                    "series": "HW Modified (2/5)",
+                    "color": "Negro",
+                    "price": 60,
+                    "cost": 40,
+                    "stock": 0,
+                    "isHot": true,
+                    "accent": "#1e293b",
+                    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcmaVg7zguMrPDHgwufmWmdXvEWRZ9ztCTo1zyUSs76yDto356sfg4PKo&s=10"
+          },
+          {
+                    "id": "car-alfa-giulia",
+                    "name": "Hot Wheels Alfa Romeo Giulia TI Super",
+                    "brand": "Hot Wheels",
+                    "series": "Compact Kings (7/10)",
+                    "color": "Rojo Candy",
+                    "price": 55,
+                    "cost": 40,
+                    "stock": 1,
+                    "isHot": false,
+                    "accent": "#ef4444",
+                    "image": "https://http2.mlstatic.com/D_NQ_NP_864498-MLM99151121224_112025-O.webp"
+          },
+          {
+                    "id": "car-dream-mobile",
+                    "name": "Hot Wheels Mattel Dream Mobile",
+                    "brand": "Hot Wheels",
+                    "series": "HW Celebration Racers (6/10)",
+                    "color": "Rojo 80 Aniversario",
+                    "price": 55,
+                    "cost": 40,
+                    "stock": 1,
+                    "isHot": false,
+                    "accent": "#ef4444",
+                    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQsW0u5frQ_xZc-uklezuu3M6QAVEzuek44_bzVblSmji-TBhMdOieNfdl&s=10"
+          },
+          {
+                    "id": "car-mclaren-solus",
+                    "name": "Hot Wheels McLaren Solus GT",
+                    "brand": "Hot Wheels",
+                    "series": "HW Modified",
+                    "color": "Azul Oscuro",
+                    "price": 55,
+                    "cost": 40,
+                    "stock": 1,
+                    "isHot": false,
+                    "accent": "#2563eb",
+                    "image": "https://m.media-amazon.com/images/I/81tgTcBXEqL.jpg"
+          },
+          {
+                    "id": "car-porsche-cayenne",
+                    "name": "Matchbox Porsche Cayenne Turbo",
+                    "brand": "Matchbox",
+                    "series": "Matchbox Mainline (27/100)",
+                    "color": "Blanco",
+                    "price": 55,
+                    "cost": 40,
+                    "stock": 1,
+                    "isHot": true,
+                    "accent": "#f8fafc",
+                    "image": "https://http2.mlstatic.com/D_NQ_NP_683628-MLM80379002525_112024-O.webp"
+          },
+          {
+                    "id": "car-porsche-macan",
+                    "name": "Matchbox 2022 Porsche Macan",
+                    "brand": "Matchbox",
+                    "series": "Matchbox Mainline (11/100)",
+                    "color": "Naranja",
+                    "price": 55,
+                    "cost": 40,
+                    "stock": 5,
+                    "isHot": false,
+                    "accent": "#f97316",
+                    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKbzfUgctZC78ICugnEsEZaigWcx9xt1l4gfMe42D_kMbCY_AAJnow8c&s=10"
+          }
+];
 
         const DEFAULT_CONTACT = {
-            whatsapp: '',
-            instagram: '',
-            facebook: '',
-            delivery: 'Entregas en FIME / CU entre semana • Domingos en puesto',
-            bank: 'Transferencia SPEI',
-            beneficiary: 'Garaje Diecast MTY',
-            clabe: ''
-        };
+          "whatsapp": "",
+          "instagram": "",
+          "facebook": "",
+          "delivery": "Entregas en FIME / CU entre semana • Domingos en puesto",
+          "bank": "Transferencia SPEI",
+          "beneficiary": "Garaje Diecast MTY",
+          "clabe": ""
+};
 
         let inventory = [];
         let reservations = []; // { id, carId, carName, color, qty, price, cost, createdAt }
@@ -2717,5 +3263,5 @@
 
         window.onload = initApp;
     </script>
-</body>
-</html>
+
+</body></html>
