@@ -130,27 +130,6 @@
             box-shadow: 0 2px 6px rgba(255, 29, 206, 0.35);
         }
 
-        .brand-title {
-            font-size: 16.5px;
-            font-weight: 800;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            color: #f8fafc;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .brand-title-tag {
-            background: #f59e0b;
-            color: #0f172a;
-            font-size: 10px;
-            font-weight: 900;
-            padding: 1px 6px;
-            border-radius: 4px;
-            letter-spacing: 0.05em;
-        }
-
         .brand-sub {
             font-size: 11.5px;
             color: #94a3b8;
@@ -276,6 +255,25 @@
             margin-top: 2px;
         }
 
+        /* Panels & Status Dots */
+        .card-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-green { background: #10b981; }
+        .dot-blue { background: #3b82f6; }
+
         /* Buttons */
         button, .btn {
             font-family: inherit;
@@ -320,6 +318,44 @@
         .btn-emerald {
             background: var(--accent-emerald);
             color: #fff;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: var(--bg-subtle);
+        }
+
+        .btn-subtle {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-subtle:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        .btn-amber-soft {
+            background: var(--accent-amber-bg);
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .btn-emerald-soft {
+            background: var(--accent-emerald-bg);
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .btn-rose-soft {
+            background: var(--accent-rose-bg);
+            color: #be123c;
+            border: 1px solid #fecdd3;
         }
 
         /* KPI Grid (Estilo DealDeck) */
@@ -586,6 +622,63 @@
             justify-content: space-between;
             gap: 8px;
             font-size: 12px;
+        }
+
+
+        .seller-tools-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .seller-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .seller-tool-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .seller-tool-card:hover {
+            transform: translateY(-2px);
+            border-color: #4353ff;
+            box-shadow: 0 8px 20px -6px rgba(67, 83, 255, 0.15);
+        }
+
+        .tool-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tool-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .tool-desc {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 2px;
         }
 
         /* Contact & Payment Bar */
@@ -1137,58 +1230,6 @@
         .toast-msg.error {
             background: #be123c;
         }
-        .seller-tools-bar {
-  margin-top: 20px;
-}
-.seller-tools-title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #64748b;
-  margin-bottom: 10px;
-}
-.seller-tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-.seller-tool-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 12px 14px;
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-.seller-tool-card:hover {
-  transform: translateY(-2px);
-  border-color: #4353ff;
-  box-shadow: 0 8px 20px -6px rgba(67, 83, 255, 0.15);
-}
-.tool-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.tool-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-.tool-desc {
-  font-size: 0.75rem;
-  color: #64748b;
-  margin-top: 2px;
-}
     </style>
 </head>
 <body>
@@ -1202,17 +1243,12 @@
                 <div class="brand-badge">
                     <!-- Emblema SVG adaptado de GARAGE CASTLY -->
                     <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Estructura blanca del carrito -->
                         <path d="M6 12.5H12.5L15.2 29.5H38" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- Canasta magenta neón -->
                         <rect x="14.5" y="15" width="24" height="12" rx="2.2" fill="#FF1DCE"/>
-                        <!-- 3 ranuras verticales oscuras -->
                         <line x1="20.5" y1="17.5" x2="20.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
                         <line x1="26.5" y1="17.5" x2="26.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
                         <line x1="32.5" y1="17.5" x2="32.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
-                        <!-- Insignia / destello amarillo superior derecho -->
                         <circle cx="39" cy="14" r="3.8" fill="#FFE600" stroke="#0F0F14" stroke-width="1.2"/>
-                        <!-- Ruedas verde neón con centro oscuro -->
                         <circle cx="18" cy="35" r="3.6" fill="#39FF14"/>
                         <circle cx="18" cy="35" r="1.2" fill="#0F0F14"/>
                         <circle cx="34.5" cy="35" r="3.6" fill="#39FF14"/>
@@ -1294,7 +1330,6 @@
         <!-- MÓDULO VENDEDOR: KPIs + DASHBOARD DE VENTAS Y APARTADOS (ESTILO DEALDECK) -->
         <section id="vendor-section" class="seller-only hidden" style="display: flex; flex-direction: column; gap: 16px;">
             <div class="kpi-grid">
-                <!-- Tarjeta Azul Vibrante Principal -->
                 <div class="kpi-card hero-blue">
                     <div class="kpi-top">
                         <div class="kpi-icon-box">💰</div>
@@ -1306,7 +1341,6 @@
                     </div>
                 </div>
 
-                <!-- Ganancia Neta -->
                 <div class="kpi-card">
                     <div class="kpi-top">
                         <div class="kpi-icon-box">📈</div>
@@ -1318,7 +1352,6 @@
                     </div>
                 </div>
 
-                <!-- Apartados Activos -->
                 <div class="kpi-card">
                     <div class="kpi-top">
                         <div class="kpi-icon-box">⏳</div>
@@ -1330,7 +1363,6 @@
                     </div>
                 </div>
 
-                <!-- Tasa de Cierre -->
                 <div class="kpi-card">
                     <div class="kpi-top">
                         <div class="kpi-icon-box">🎯</div>
@@ -1395,13 +1427,9 @@
                         <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">Distribución del inventario por estado</div>
                         <div class="dd-ring-wrap">
                             <svg id="dd-donut-svg" width="118" height="118" viewBox="0 0 120 120">
-                                <!-- Fondo -->
                                 <circle cx="60" cy="60" r="46" fill="none" stroke="#e2e8f0" stroke-width="10"/>
-                                <!-- Anillo Disponibles (Azul) -->
                                 <circle id="ring-avail" cx="60" cy="60" r="46" fill="none" stroke="#4353ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
-                                <!-- Anillo Apartados (Ámbar) -->
                                 <circle id="ring-res" cx="60" cy="60" r="32" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 60 60)"/>
-                                <!-- Anillo Vendidos (Verde) -->
                                 <circle id="ring-sold" cx="60" cy="60" r="19" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="119" stroke-dashoffset="119" transform="rotate(-90 60 60)"/>
                             </svg>
                             <div style="flex: 1; min-width: 120px;">
@@ -1440,6 +1468,40 @@
                             <span id="badge-sales-count" class="kpi-pill pill-emerald mono">0</span>
                         </div>
                         <div id="list-sales-history" class="scroll-list"></div>
+                    </div>
+                </div>
+
+                <!-- Barra de Herramientas Internas (Solo visible en Modo Vendedor) -->
+                <div class="seller-tools-bar">
+                    <div class="seller-tools-title">Herramientas de Operación</div>
+                    <div class="seller-tools-grid">
+                        <a href="calculadora-lotes.html" class="seller-tool-card">
+                            <div class="tool-icon" style="background: #eef2ff; color: #4353ff;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                                    <line x1="16" y1="14" x2="16" y2="18"></line>
+                                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="tool-name">Calculadora de Lotes</div>
+                                <div class="tool-desc">Costos, punto de equilibrio y ROI</div>
+                            </div>
+                        </a>
+
+                        <a href="recibo.html" class="seller-tool-card">
+                            <div class="tool-icon" style="background: #ecfdf5; color: #10b981;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+                                    <path d="M14 8H8M16 12H8M13 16H8"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="tool-name">Generador de Recibos</div>
+                                <div class="tool-desc">Tickets, apartados y PDF</div>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -1569,7 +1631,6 @@
                         <input type="checkbox" id="field-hot" style="width: 18px; height: 18px; cursor: pointer;">
                     </div>
 
-                    <!-- Fuente de Imagen: Subir Archivo/Cámara o Pegar URL -->
                     <div class="span-2 img-source-box">
                         <div style="display: flex; align-items: center; justify-content: space-between;">
                             <span style="font-size: 11px; font-weight: 700;">Imagen del Carro (Opcional)</span>
@@ -1694,7 +1755,6 @@
             <div id="cart-items-list" class="drawer-items"></div>
 
             <div class="drawer-footer">
-                <!-- Barra psicológica de incentivo por lote -->
                 <div class="nudge-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
                         <span id="nudge-label">¡Agrega 2 carritos para ahorrar $5 MXN por pieza!</span>
@@ -1849,11 +1909,11 @@
         };
 
         let inventory = [];
-        let reservations = []; // { id, carId, carName, color, qty, price, cost, createdAt }
-        let salesHistory = []; // { id, carName, color, qty, revenue, profit, date }
+        let reservations = [];
+        let salesHistory = [];
         let funnelCounters = { convertedReservations: 0, canceledReservations: 0 };
         let contactInfo = { ...DEFAULT_CONTACT };
-        let cart = []; // { carId, qty }
+        let cart = [];
 
         let isAdminUnlocked = false;
         let isVendorMode = false;
@@ -1967,7 +2027,6 @@
         // =========================================================================
         // 3. DASHBOARD DE VENTAS Y APARTADOS (MODO VENDEDOR)
         // =========================================================================
-        
         function toggleMode() {
             if (!isAdminUnlocked) return;
             isVendorMode = !isVendorMode;
@@ -2040,7 +2099,6 @@
                 detailEl.textContent = 'Sin cierres aún';
             }
 
-            // Embudo visual
             const totalFlow = availQty + activeResQty + totalSoldQty;
             document.getElementById('funnel-total-lbl').textContent = `${totalFlow} piezas totales`;
             const pAvail = totalFlow > 0 ? (availQty / totalFlow) * 100 : 100;
@@ -2055,7 +2113,6 @@
             document.getElementById('leg-res').textContent = `${activeResQty} pzas ($${activeResVal})`;
             document.getElementById('leg-sold').textContent = `${totalSoldQty} pzas ($${totalRevenue})`;
 
-            // Actualizar anillos SVG estilo DealDeck (Product Statistic)
             const rAvail = document.getElementById('ring-avail');
             const rRes = document.getElementById('ring-res');
             const rSold = document.getElementById('ring-sold');
@@ -2071,7 +2128,6 @@
                 document.getElementById('ring-lbl-sold').textContent = totalSoldQty;
             }
 
-            // Lista de Apartados Activos
             const resListEl = document.getElementById('list-active-reservations');
             document.getElementById('badge-pending-res').textContent = activeResQty;
             if (reservations.length === 0) {
@@ -2083,47 +2139,14 @@
                             <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.qty}x ${r.carName}</div>
                             <div style="font-size:11px; color:var(--text-muted);">${r.color} • <span class="mono" style="color:#b45309; font-weight:700;">$${r.price * r.qty} MXN</span></div>
                         </div>
-                        <div style="display:flex; gap:5px; shrink:0;">
+                        <div style="display:flex; gap:5px; flex-shrink:0;">
                             <button class="btn-emerald" style="padding:5px 8px; font-size:11px;" onclick="collectReservation('${r.id}')">Cobrar Venta</button>
                             <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="releaseReservation('${r.id}')">Liberar</button>
                         </div>
                     </div>
                 `).join('');
             }
-<!-- Barra de Herramientas Internas (Solo visible en Modo Vendedor) -->
-<div class="seller-tools-bar">
-  <div class="seller-tools-title">Herramientas de Operación</div>
-  <div class="seller-tools-grid">
-    <a href="calculadora-lotes.html" class="seller-tool-card">
-      <div class="tool-icon" style="background: #eef2ff; color: #4353ff;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-          <line x1="8" y1="6" x2="16" y2="6"></line>
-          <line x1="16" y1="14" x2="16" y2="18"></line>
-          <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
-        </svg>
-      </div>
-      <div>
-        <div class="tool-name">Calculadora de Lotes</div>
-        <div class="tool-desc">Costos, punto de equilibrio y ROI</div>
-      </div>
-    </a>
 
-    <a href="recibo.html" class="seller-tool-card">
-      <div class="tool-icon" style="background: #ecfdf5; color: #10b981;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
-          <path d="M14 8H8M16 12H8M13 16H8"></path>
-        </svg>
-      </div>
-      <div>
-        <div class="tool-name">Generador de Recibos</div>
-        <div class="tool-desc">Tickets, apartados y PDF</div>
-      </div>
-    </a>
-  </div>
-</div>
-            // Historial de Ventas
             const salesListEl = document.getElementById('list-sales-history');
             document.getElementById('badge-sales-count').textContent = salesHistory.length;
             if (salesHistory.length === 0) {
@@ -2309,13 +2332,23 @@
 
         function copyGitHubSnippet() {
             const ta = document.getElementById('github-export-code');
-            ta.select();
-            document.execCommand('copy');
-            showToast('Bloque JS copiado al portapapeles');
+            const text = ta.value;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('Bloque JS copiado al portapapeles');
+                }).catch(() => {
+                    ta.select();
+                    document.execCommand('copy');
+                    showToast('Bloque JS copiado al portapapeles');
+                });
+            } else {
+                ta.select();
+                document.execCommand('copy');
+                showToast('Bloque JS copiado al portapapeles');
+            }
         }
 
         function downloadUpdatedIndexHtml() {
-            // Cerrar modales y limpiar estado visual antes de serializar el HTML
             closeExportGitHubModal();
             closeCarModal();
             closeContactModal();
@@ -2323,7 +2356,6 @@
             document.getElementById('github-export-code').value = '';
             document.getElementById('toast-box').innerHTML = '';
 
-            // Ocultar controles de vendedor en el HTML base para que los clientes vean la tienda limpia
             document.querySelectorAll('.seller-only').forEach(el => el.classList.add('hidden'));
 
             const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -2331,7 +2363,6 @@
             const pattern = /const INITIAL_CARS = \[[\s\S]*?\];\s*const DEFAULT_CONTACT = \{[\s\S]*?\};/;
             const updatedHtml = pattern.test(docHtml) ? docHtml.replace(pattern, replacementBlock) : docHtml;
 
-            // Restaurar visibilidad del panel vendedor en tu sesión actual
             applyAdminVisibility();
 
             const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
@@ -2417,7 +2448,6 @@
                 const available = car.stock > 0;
                 const unitMargin = Number(car.price) - Number(car.cost || 0);
 
-                // Disparadores psicológicos dinámicos
                 let triggersHtml = '';
                 if (car.stock === 1) {
                     triggersHtml += `<span class="badge-urgent">¡Última pieza disponible!</span>`;
@@ -2590,7 +2620,6 @@
                 discLine.classList.add('hidden');
             }
 
-            // Barra de progreso dinámica para incentivo por lote
             const nudgeLbl = document.getElementById('nudge-label');
             const nudgeCnt = document.getElementById('nudge-counter');
             const nudgeFill = document.getElementById('nudge-fill');
@@ -2724,13 +2753,27 @@
                 showToast('Aún no has guardado una CLABE o tarjeta en "Contacto y Pago"', true);
                 return;
             }
-            const ta = document.createElement('textarea');
-            ta.value = clabe;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast(`CLABE / Cuenta copiada: ${clabe}`);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(clabe).then(() => {
+                    showToast(`CLABE / Cuenta copiada: ${clabe}`);
+                }).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = clabe;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast(`CLABE / Cuenta copiada: ${clabe}`);
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = clabe;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(`CLABE / Cuenta copiada: ${clabe}`);
+            }
         }
 
         function openContactModal() {
@@ -2924,3 +2967,4 @@
     </script>
 </body>
 </html>
+
