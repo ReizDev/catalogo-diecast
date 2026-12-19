@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diecast Store & Dashboard 1:64 | Venta Directa</title>
+    <title>Garage Castly 1:64 | Catálogo &amp; Showroom Diecast</title>
     <style>
         :root {
             --bg-page: #f8fafc;
@@ -93,19 +93,41 @@
         }
 
         .brand-badge {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 13px;
-            background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
+            background: linear-gradient(145deg, #13131a 0%, #09090d 100%);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-            border: 1.5px solid #f59e0b;
+            box-shadow: 0 4px 16px rgba(255, 29, 206, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 29, 206, 0.65);
             position: relative;
             overflow: hidden;
             flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-title-tag {
+            background: linear-gradient(135deg, #ff1dce 0%, #d946ef 100%);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 1px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+            box-shadow: 0 2px 6px rgba(255, 29, 206, 0.35);
         }
 
         .brand-title {
@@ -300,126 +322,73 @@
             color: #fff;
         }
 
-        .btn-emerald:hover:not(:disabled) {
-            background: #047857;
-        }
-
-        .btn-outline {
-            background: #fff;
-            color: var(--text-main);
-            border-color: var(--border);
-            box-shadow: var(--shadow-xs);
-        }
-
-        .btn-outline:hover:not(:disabled) {
-            background: var(--bg-subtle);
-            border-color: var(--border-strong);
-        }
-
-        .btn-subtle {
-            background: var(--bg-subtle);
-            color: var(--text-main);
-            border-color: var(--border);
-        }
-
-        .btn-subtle:hover:not(:disabled) {
-            background: #e2e8f0;
-        }
-
-        .btn-amber-soft {
-            background: var(--accent-amber-bg);
-            color: #92400e;
-            border-color: #fde68a;
-        }
-
-        .btn-amber-soft:hover:not(:disabled) {
-            background: #fef3c7;
-        }
-
-        .btn-emerald-soft {
-            background: var(--accent-emerald-bg);
-            color: #065f46;
-            border-color: #a7f3d0;
-        }
-
-        .btn-emerald-soft:hover:not(:disabled) {
-            background: #d1fae5;
-        }
-
-        .btn-rose-soft {
-            background: var(--accent-rose-bg);
-            color: #9f1239;
-            border-color: #fecdd3;
-        }
-
-        .btn-rose-soft:hover:not(:disabled) {
-            background: #ffe4e6;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .dot-green { background: #10b981; }
-        .dot-blue { background: #2563eb; }
-
-        .badge-count {
-            background: var(--accent-blue);
-            color: #fff;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        /* Main Sections */
-        main {
-            flex: 1;
-            padding: 20px 0 48px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .card-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 16px;
-            box-shadow: var(--shadow-xs);
-        }
-
-        /* KPI Grid */
+        /* KPI Grid (Estilo DealDeck) */
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 12px;
+            gap: 14px;
         }
 
         .kpi-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 14px 16px;
-            box-shadow: var(--shadow-xs);
+            background: #ffffff;
+            border: 1px solid #eef0f6;
+            border-radius: 20px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease;
         }
 
-        .kpi-card.highlight {
-            border-color: #a7f3d0;
-            background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+        .kpi-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .kpi-card.hero-blue {
+            background: linear-gradient(135deg, #4f63ff 0%, #3b49df 100%);
+            border-color: #3b49df;
+            color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(67, 83, 255, 0.38);
+        }
+
+        .kpi-card.hero-blue .kpi-label,
+        .kpi-card.hero-blue .kpi-value {
+            color: #ffffff;
+        }
+
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .kpi-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #f4f6fb;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .kpi-card.hero-blue .kpi-icon-box {
+            background: rgba(255, 255, 255, 0.92);
+            color: #3b49df;
         }
 
         .kpi-label {
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-muted);
             font-weight: 600;
         }
 
         .kpi-row {
-            margin-top: 8px;
+            margin-top: 6px;
             display: flex;
             align-items: baseline;
             justify-content: space-between;
@@ -427,22 +396,75 @@
         }
 
         .kpi-value {
-            font-size: 22px;
-            font-weight: 700;
+            font-size: 24px;
+            font-weight: 800;
             color: var(--text-main);
+            letter-spacing: -0.02em;
         }
 
         .kpi-pill {
             font-size: 11px;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 6px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
         }
 
-        .pill-blue { background: var(--accent-blue-bg); color: #1d4ed8; border: 1px solid #bfdbfe; }
-        .pill-amber { background: var(--accent-amber-bg); color: #92400e; border: 1px solid #fde68a; }
-        .pill-emerald { background: var(--accent-emerald-bg); color: #065f46; border: 1px solid #a7f3d0; }
+        .pill-blue { background: #eef2ff; color: #3b49df; border: 1px solid #c7d2fe; }
+        .pill-amber { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+        .pill-emerald { background: #4ade80; color: #064e3b; }
+        .pill-rose-badge { background: #fb7185; color: #fff1f2; }
         .pill-slate { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+
+        /* DealDeck Bento Layout for Dashboard */
+        .dd-bento {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 860px) {
+            .dd-bento {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dd-card {
+            background: #f8faff;
+            border: 1px solid #eef0f6;
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .dd-ring-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 8px 0;
+        }
+
+        .dd-stat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .dd-stat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1e293b;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid #eef0f6;
+        }
 
         /* Dashboard Funnel & Lists */
         .dash-header {
@@ -1124,29 +1146,33 @@
     <!-- Header -->
     <header>
         <div class="container header-inner">
-            <div class="brand-box" id="brand-secret-trigger" title="Reiz Diecast Garage 1:64">
+            <div class="brand-box" id="brand-secret-trigger" title="Garage Castly 1:64">
                 <div class="brand-badge">
-                    <!-- Emblema SVG estilo Taller / Garage Diecast -->
-                    <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Aro metálico / neumático -->
-                        <circle cx="22" cy="22" r="18.5" stroke="#475569" stroke-width="2" stroke-dasharray="4 2"/>
-                        <!-- Techo de taller / garage -->
-                        <path d="M8 17L22 9L36 17" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- Silueta deportiva fastback -->
-                        <path d="M10 26.5H34C35.2 26.5 36 25.6 36 24.5V23.2C36 22.1 35 21.3 33.5 21L28.5 19.8L24.2 16.8C23.2 16.1 22 15.8 20.8 15.8H16.5C15.1 15.8 13.8 16.4 12.9 17.4L10.4 20.4L8.6 21.4C7.8 21.9 7.4 22.7 7.4 23.6V24.6C7.4 25.7 8.4 26.5 10 26.5Z" fill="#2563eb" stroke="#f8fafc" stroke-width="1.3"/>
-                        <!-- Rines deportivos -->
-                        <circle cx="14.5" cy="26.8" r="3.4" fill="#0f172a" stroke="#f8fafc" stroke-width="1.4"/>
-                        <circle cx="29.5" cy="26.8" r="3.4" fill="#0f172a" stroke="#f8fafc" stroke-width="1.4"/>
-                        <!-- Franja racing inferior -->
-                        <rect x="12" y="33" width="20" height="2.2" rx="1.1" fill="#f59e0b"/>
+                    <!-- Emblema SVG adaptado de GARAGE CASTLY -->
+                    <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Estructura blanca del carrito -->
+                        <path d="M6 12.5H12.5L15.2 29.5H38" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Canasta magenta neón -->
+                        <rect x="14.5" y="15" width="24" height="12" rx="2.2" fill="#FF1DCE"/>
+                        <!-- 3 ranuras verticales oscuras -->
+                        <line x1="20.5" y1="17.5" x2="20.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="26.5" y1="17.5" x2="26.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="32.5" y1="17.5" x2="32.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Insignia / destello amarillo superior derecho -->
+                        <circle cx="39" cy="14" r="3.8" fill="#FFE600" stroke="#0F0F14" stroke-width="1.2"/>
+                        <!-- Ruedas verde neón con centro oscuro -->
+                        <circle cx="18" cy="35" r="3.6" fill="#39FF14"/>
+                        <circle cx="18" cy="35" r="1.2" fill="#0F0F14"/>
+                        <circle cx="34.5" cy="35" r="3.6" fill="#39FF14"/>
+                        <circle cx="34.5" cy="35" r="1.2" fill="#0F0F14"/>
                     </svg>
                 </div>
                 <div>
                     <div class="brand-title">
-                        <span>REIZ DIECAST GARAGE</span>
+                        <span>GARAGE CASTLY</span>
                         <span class="brand-title-tag mono">1:64</span>
                     </div>
-                    <div class="brand-sub">Custom Pit &amp; Showroom • Piezas en Blíster</div>
+                    <div class="brand-sub">Diecast Showroom • Piezas en Blíster</div>
                 </div>
             </div>
 
@@ -1168,22 +1194,19 @@
                     <span>+ Guardar Carro</span>
                 </button>
 
-                <button class="btn-primary" style="background:#ffffff; color:#0f172a;" onclick="toggleCartDrawer()">
+                <button class="btn-primary" onclick="toggleCartDrawer()">
                     <span>Mi Pedido</span>
-                    <span id="cart-badge" class="badge-count mono">0</span>
+                    <span id="cart-badge" class="kpi-pill pill-blue mono" style="padding: 1px 6px; font-size: 11px;">0</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Banner Principal Ejecutivo -->
+    <!-- Hero Banner Profesional Showroom -->
     <section class="hero-banner">
         <div class="container hero-grid">
             <div>
-                <div class="hero-eyebrow">
-                    <span class="status-dot dot-green"></span>
-                    <span>Catálogo Verificado • Piezas en Blíster Sellado</span>
-                </div>
+                <div class="hero-eyebrow">● CATÁLOGO VERIFICADO • PIEZAS EN BLÍSTER SELLADO</div>
                 <h1 class="hero-headline">Coleccionables Diecast 1:64 listos para entrega inmediata</h1>
                 <p class="hero-desc">
                     Selecciona tus modelos favoritos de Hot Wheels y Matchbox, arma tu lote con descuento automático y aparta directo por WhatsApp sin intermediarios.
@@ -1194,107 +1217,157 @@
                     <span class="hero-pill">✓ Pago en efectivo o transferencia SPEI</span>
                 </div>
             </div>
-
             <div class="hero-stats-card">
                 <div class="hero-stat-item">
-                    <div id="hero-stat-avail" class="hero-stat-num mono">7</div>
+                    <div id="hero-stat-avail" class="hero-stat-num mono">0</div>
                     <div class="hero-stat-lbl">Piezas disponibles hoy</div>
                 </div>
                 <div class="hero-stat-item">
-                    <div id="hero-stat-min-price" class="hero-stat-num mono" style="color:#34d399;">$55</div>
+                    <div id="hero-stat-min-price" class="hero-stat-num mono" style="color: #34d399;">—</div>
                     <div class="hero-stat-lbl">Precio desde (MXN)</div>
                 </div>
                 <div class="hero-stat-item">
-                    <div class="hero-stat-num mono" style="color:#60a5fa;">-$5 c/u</div>
+                    <div class="hero-stat-num mono" style="color: #60a5fa;">-$5 c/u</div>
                     <div class="hero-stat-lbl">Descuento llevando 2+</div>
                 </div>
                 <div class="hero-stat-item">
-                    <div class="hero-stat-num mono" style="color:#fbbf24;">1:64</div>
+                    <div class="hero-stat-num mono" style="color: #fbbf24;">1:64</div>
                     <div class="hero-stat-lbl">Blíster original cerrado</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <main class="container">
-
-        <!-- MÓDULO VENDEDOR: KPIs + DASHBOARD DE VENTAS Y APARTADOS -->
-        <section id="vendor-section" class="seller-only hidden" style="display: flex; flex-direction: column; gap: 14px;">
+    <main class="container" style="display: flex; flex-direction: column; gap: 18px; padding-top: 20px; padding-bottom: 40px; flex: 1;">
+        <!-- MÓDULO VENDEDOR: KPIs + DASHBOARD DE VENTAS Y APARTADOS (ESTILO DEALDECK) -->
+        <section id="vendor-section" class="seller-only hidden" style="display: flex; flex-direction: column; gap: 16px;">
             <div class="kpi-grid">
-                <div class="kpi-card">
+                <!-- Tarjeta Azul Vibrante Principal -->
+                <div class="kpi-card hero-blue">
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box">💰</div>
+                        <span id="kpi-sold-pieces" class="kpi-pill pill-emerald mono">0 pzas</span>
+                    </div>
                     <div class="kpi-label">Ingresos Vendidos</div>
                     <div class="kpi-row">
                         <span id="kpi-revenue" class="kpi-value mono">$0</span>
-                        <span id="kpi-sold-pieces" class="kpi-pill pill-blue mono">0 pzas</span>
                     </div>
                 </div>
 
-                <div class="kpi-card highlight">
-                    <div class="kpi-label" style="color: #065f46;">Ganancia Neta Real</div>
-                    <div class="kpi-row">
-                        <span id="kpi-profit" class="kpi-value mono" style="color: #059669;">$0</span>
+                <!-- Ganancia Neta -->
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box">📈</div>
                         <span id="kpi-margin" class="kpi-pill pill-emerald mono">0% margen</span>
                     </div>
-                </div>
-
-                <div class="kpi-card">
-                    <div class="kpi-label">Apartados Activos</div>
+                    <div class="kpi-label">Ganancia Neta Real</div>
                     <div class="kpi-row">
-                        <span id="kpi-reserved-count" class="kpi-value mono" style="color: #d97706;">0</span>
-                        <span id="kpi-reserved-value" class="kpi-pill pill-amber mono">$0 por cobrar</span>
+                        <span id="kpi-profit" class="kpi-value mono" style="color: #059669;">$0</span>
                     </div>
                 </div>
 
+                <!-- Apartados Activos -->
                 <div class="kpi-card">
-                    <div class="kpi-label">Tasa de Cierre de Apartados</div>
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box">⏳</div>
+                        <span id="kpi-reserved-value" class="kpi-pill pill-amber mono">$0 por cobrar</span>
+                    </div>
+                    <div class="kpi-label">Apartados Activos</div>
+                    <div class="kpi-row">
+                        <span id="kpi-reserved-count" class="kpi-value mono">0</span>
+                    </div>
+                </div>
+
+                <!-- Tasa de Cierre -->
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box">🎯</div>
+                        <span id="kpi-close-detail" class="kpi-pill pill-slate">Sin cierres aún</span>
+                    </div>
+                    <div class="kpi-label">Tasa de Cierre</div>
                     <div class="kpi-row">
                         <span id="kpi-close-rate" class="kpi-value mono">—</span>
-                        <span id="kpi-close-detail" class="kpi-pill pill-slate">Sin cierres aún</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Panel Detallado del Dashboard -->
-            <div id="dashboard-panel" class="card-panel">
+            <!-- Panel Detallado del Dashboard (Bento Estilo DealDeck) -->
+            <div id="dashboard-panel" class="card-panel" style="border-radius: 22px; border-color: #eef0f6; box-shadow: 0 8px 24px rgba(15,23,42,0.04);">
                 <div class="dash-header">
                     <div>
-                        <div class="dash-title">
-                            <span>Embudo de Conversión y Control de Apartados</span>
-                            <span class="kpi-pill pill-slate mono">En vivo</span>
+                        <div class="dash-title" style="font-size: 16px;">
+                            <span>Sales Report &amp; Embudo</span>
+                            <span class="kpi-pill pill-blue mono">En vivo</span>
                         </div>
-                        <div class="dash-sub">Mide cuántas piezas tienes en mesa, cuáles están separadas y cuánto de lo apartado se concreta en venta.</div>
+                        <div class="dash-sub">Vista rápida de piezas en mesa, apartadas y cobradas.</div>
                     </div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <button class="btn-blue" onclick="openExportGitHubModal()">Exportar para GitHub</button>
-                        <button class="btn-outline" onclick="exportBackupJSON()">Respaldar JSON</button>
-                        <button class="btn-rose-soft" onclick="resetSalesMetrics()">Limpiar historial</button>
-                        <button class="btn-subtle" onclick="resetAllDefault()">Restablecer base</button>
+                        <button class="btn-blue" style="border-radius: 999px;" onclick="openExportGitHubModal()">Exportar para GitHub</button>
+                        <button class="btn-outline" style="border-radius: 999px;" onclick="exportBackupJSON()">Respaldar JSON</button>
+                        <button class="btn-rose-soft" style="border-radius: 999px;" onclick="resetSalesMetrics()">Limpiar historial</button>
+                        <button class="btn-subtle" style="border-radius: 999px;" onclick="resetAllDefault()">Restablecer base</button>
                     </div>
                 </div>
 
-                <!-- Barra Visual del Embudo -->
-                <div class="funnel-box">
-                    <div class="funnel-top">
-                        <span>Flujo de Inventario (Disponible → Apartado → Vendido)</span>
-                        <span id="funnel-total-lbl" class="mono" style="color: var(--text-muted);">0 piezas totales</span>
-                    </div>
-                    <div class="funnel-bar-track">
-                        <div id="bar-avail" class="seg-avail" style="width: 100%;"></div>
-                        <div id="bar-res" class="seg-res" style="width: 0%;"></div>
-                        <div id="bar-sold" class="seg-sold" style="width: 0%;"></div>
-                    </div>
-                    <div class="funnel-legend">
-                        <div class="legend-item">
-                            <span style="color: #2563eb; font-weight: 700;">● Disponibles en mesa</span>
-                            <strong id="leg-avail" class="mono">0 pzas ($0)</strong>
+                <div class="dd-bento">
+                    <!-- Izquierda: Flujo / Barra Visual -->
+                    <div class="dd-card">
+                        <div class="funnel-top">
+                            <span style="font-size: 13.5px; font-weight: 700;">Flujo de Inventario</span>
+                            <span id="funnel-total-lbl" class="mono" style="color: var(--text-muted); font-size: 11px;">0 piezas totales</span>
                         </div>
-                        <div class="legend-item">
-                            <span style="color: #d97706; font-weight: 700;">● Apartados pendientes</span>
-                            <strong id="leg-res" class="mono">0 pzas ($0)</strong>
+                        <div class="funnel-bar-track" style="height: 14px; margin: 14px 0;">
+                            <div id="bar-avail" class="seg-avail" style="width: 100%; background: #4353ff;"></div>
+                            <div id="bar-res" class="seg-res" style="width: 0%; background: #f59e0b;"></div>
+                            <div id="bar-sold" class="seg-sold" style="width: 0%; background: #10b981;"></div>
                         </div>
-                        <div class="legend-item">
-                            <span style="color: #059669; font-weight: 700;">● Vendidos cerrados</span>
-                            <strong id="leg-sold" class="mono">0 pzas ($0)</strong>
+                        <div class="funnel-legend">
+                            <div class="legend-item" style="border-radius: 12px;">
+                                <span style="color: #4353ff; font-weight: 700;">● Disponibles</span>
+                                <strong id="leg-avail" class="mono">0 pzas ($0)</strong>
+                            </div>
+                            <div class="legend-item" style="border-radius: 12px;">
+                                <span style="color: #d97706; font-weight: 700;">● Apartados</span>
+                                <strong id="leg-res" class="mono">0 pzas ($0)</strong>
+                            </div>
+                            <div class="legend-item" style="border-radius: 12px;">
+                                <span style="color: #059669; font-weight: 700;">● Vendidos</span>
+                                <strong id="leg-sold" class="mono">0 pzas ($0)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Derecha: Gráfica de Anillos (Product Statistic) -->
+                    <div class="dd-card">
+                        <div style="font-size: 13.5px; font-weight: 700; margin-bottom: 4px;">Product Statistic</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">Distribución del inventario por estado</div>
+                        <div class="dd-ring-wrap">
+                            <svg id="dd-donut-svg" width="118" height="118" viewBox="0 0 120 120">
+                                <!-- Fondo -->
+                                <circle cx="60" cy="60" r="46" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                                <!-- Anillo Disponibles (Azul) -->
+                                <circle id="ring-avail" cx="60" cy="60" r="46" fill="none" stroke="#4353ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                                <!-- Anillo Apartados (Ámbar) -->
+                                <circle id="ring-res" cx="60" cy="60" r="32" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 60 60)"/>
+                                <!-- Anillo Vendidos (Verde) -->
+                                <circle id="ring-sold" cx="60" cy="60" r="19" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="119" stroke-dashoffset="119" transform="rotate(-90 60 60)"/>
+                            </svg>
+                            <div style="flex: 1; min-width: 120px;">
+                                <div class="dd-stat-list">
+                                    <div class="dd-stat-row">
+                                        <span>🔵 En mesa</span>
+                                        <span id="ring-lbl-avail" class="mono">0</span>
+                                    </div>
+                                    <div class="dd-stat-row">
+                                        <span>🟠 Apartados</span>
+                                        <span id="ring-lbl-res" class="mono">0</span>
+                                    </div>
+                                    <div class="dd-stat-row">
+                                        <span>🟢 Vendidos</span>
+                                        <span id="ring-lbl-sold" class="mono">0</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1719,7 +1792,7 @@
             facebook: '',
             delivery: 'Entregas en FIME / CU entre semana • Domingos en puesto',
             bank: 'Transferencia SPEI',
-            beneficiary: 'Garaje Diecast MTY',
+            beneficiary: 'Garage Castly MTY',
             clabe: ''
         };
 
@@ -1928,6 +2001,22 @@
             document.getElementById('leg-avail').textContent = `${availQty} pzas ($${availVal})`;
             document.getElementById('leg-res').textContent = `${activeResQty} pzas ($${activeResVal})`;
             document.getElementById('leg-sold').textContent = `${totalSoldQty} pzas ($${totalRevenue})`;
+
+            // Actualizar anillos SVG estilo DealDeck (Product Statistic)
+            const rAvail = document.getElementById('ring-avail');
+            const rRes = document.getElementById('ring-res');
+            const rSold = document.getElementById('ring-sold');
+            if (rAvail && rRes && rSold) {
+                const cAvail = 289;
+                const cRes = 201;
+                const cSold = 119;
+                rAvail.style.strokeDashoffset = (cAvail * (1 - pAvail / 100)).toFixed(1);
+                rRes.style.strokeDashoffset = (cRes * (1 - pRes / 100)).toFixed(1);
+                rSold.style.strokeDashoffset = (cSold * (1 - pSold / 100)).toFixed(1);
+                document.getElementById('ring-lbl-avail').textContent = availQty;
+                document.getElementById('ring-lbl-res').textContent = activeResQty;
+                document.getElementById('ring-lbl-sold').textContent = totalSoldQty;
+            }
 
             // Lista de Apartados Activos
             const resListEl = document.getElementById('list-active-reservations');
@@ -2519,7 +2608,7 @@
         function renderContactBar() {
             document.getElementById('display-delivery').textContent = contactInfo.delivery || DEFAULT_CONTACT.delivery;
             document.getElementById('display-bank').textContent = contactInfo.bank || 'Transferencia SPEI';
-            document.getElementById('display-beneficiary').textContent = contactInfo.beneficiary || 'Garaje Diecast';
+            document.getElementById('display-beneficiary').textContent = contactInfo.beneficiary || 'Garage Castly';
 
             const clabeClean = (contactInfo.clabe || '').trim();
             document.getElementById('display-clabe').textContent = clabeClean
@@ -2582,7 +2671,7 @@
                 facebook: document.getElementById('cfg-facebook').value.trim(),
                 delivery: document.getElementById('cfg-delivery').value.trim() || DEFAULT_CONTACT.delivery,
                 bank: document.getElementById('cfg-bank').value.trim() || 'Transferencia SPEI',
-                beneficiary: document.getElementById('cfg-beneficiary').value.trim() || 'Garaje Diecast',
+                beneficiary: document.getElementById('cfg-beneficiary').value.trim() || 'Garage Castly',
                 clabe: document.getElementById('cfg-clabe').value.trim()
             };
             saveAll();
