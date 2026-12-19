@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Lotes | Garage Castly 1:64</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6fb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast de notificaciones (sin alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-sm z-50 hidden">
+    <div class="bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700">
+      <span id="toast-text">Listo</span>
+    </div>
+  </div>
+
+  <!-- Encabezado Garage Castly -->
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-white/10 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#13131a] to-[#09090d] border border-[#ff1dce]/60 flex items-center justify-center shrink-0 shadow-md">
+          <!-- Emblema SVG de Garage Castly -->
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 12.5H12.5L15.2 29.5H38" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="14.5" y="15" width="24" height="12" rx="2.2" fill="#FF1DCE"/>
+            <line x1="20.5" y1="17.5" x2="20.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="26.5" y1="17.5" x2="26.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="32.5" y1="17.5" x2="32.5" y2="24.5" stroke="#0F0F14" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="39" cy="14" r="3.8" fill="#FFE600" stroke="#0F0F14" stroke-width="1.2"/>
+            <circle cx="18" cy="35" r="3.6" fill="#39FF14"/>
+            <circle cx="18" cy="35" r="1.2" fill="#0F0F14"/>
+            <circle cx="34.5" cy="35" r="3.6" fill="#39FF14"/>
+            <circle cx="34.5" cy="35" r="1.2" fill="#0F0F14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-wide text-sm sm:text-base uppercase">Garage Castly</span>
+            <span class="bg-gradient-to-r from-[#ff1dce] to-fuchsia-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded">1:64</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Calculadora de Lotes y Tianguis (Uso Vendedor)</p>
+        </div>
+      </div>
+
+      <a href="index.html" class="text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 rounded-xl transition-colors whitespace-nowrap">
+        ← Catálogo
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-5">
+
+    <!-- Semáforo de Decisión Rápida -->
+    <section id="verdict-banner" class="rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-950">
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="verdict-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="verdict-title" class="font-extrabold text-sm sm:text-base">Excelente lote para comprar</span>
+        </div>
+        <p id="verdict-desc" class="text-xs sm:text-sm opacity-80 mt-0.5">
+          Tu margen de ganancia proyectado es saludable incluso contemplando gastos de transporte.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="copySummary()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition-colors">
+          Copiar resumen
+        </button>
+        <button type="button" onclick="resetForm()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition-colors">
+          Limpiar
+        </button>
+      </div>
+    </section>
+
+    <!-- Tarjetas KPI Principales -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <!-- KPI Principal Azul -->
+      <div class="bg-gradient-to-br from-[#4f63ff] to-[#3b49df] text-white rounded-2xl p-4 sm:p-5 shadow-md shadow-indigo-500/20 col-span-2 lg:col-span-1">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-indigo-100">Ganancia Neta</span>
+          <span id="kpi-roi" class="text-[11px] font-bold bg-emerald-400 text-emerald-950 px-2 py-0.5 rounded-full tabular-nums">+0% ROI</span>
+        </div>
+        <div id="kpi-profit" class="text-2xl sm:text-3xl font-extrabold tabular-nums">$0</div>
+        <p id="kpi-margin" class="text-[11px] text-indigo-100 mt-1 tabular-nums">Margen: 0% sobre venta</p>
+      </div>
+
+      <!-- Costo real por pieza -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 mb-2">Costo real / pieza</div>
+        <div id="kpi-unit-cost" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">$0.00</div>
+        <p id="kpi-total-cost" class="text-[11px] text-slate-500 mt-1 tabular-nums">Inversión total: $0</p>
+      </div>
+
+      <!-- Ingreso proyectado -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 mb-2">Venta proyectada</div>
+        <div id="kpi-revenue" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">$0</div>
+        <p id="kpi-total-qty" class="text-[11px] text-slate-500 mt-1 tabular-nums">0 piezas totales</p>
+      </div>
+
+      <!-- Punto de equilibrio -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 mb-2">Punto de equilibrio</div>
+        <div id="kpi-breakeven" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">0 pzas</div>
+        <p id="kpi-breakeven-sub" class="text-[11px] text-slate-500 mt-1">Para recuperar tu inversión</p>
+      </div>
+    </section>
+
+    <!-- Formulario Principal -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Columna Izquierda: Datos de Compra del Lote -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-sm font-bold text-slate-900">1. ¿Cuánto vas a pagar por el lote?</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Incluye cualquier gasto extra para saber tu costo real.</p>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="input-lot-price" class="block text-xs font-semibold text-slate-700 mb-1">Precio del lote completo (MXN)</label>
+            <input id="input-lot-price" type="number" min="0" step="10" value="550" oninput="calculate()"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3.5 py-2.5 text-sm font-bold tabular-nums" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-extra-cost" class="block text-xs font-semibold text-slate-700 mb-1">Gasolina / Envío ($)</label>
+              <input id="input-extra-cost" type="number" min="0" step="5" value="50" oninput="calculate()"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </div>
+            <div>
+              <label for="input-discount" class="block text-xs font-semibold text-slate-700 mb-1">Desc. por pieza si 2+ ($)</label>
+              <input id="input-discount" type="number" min="0" step="1" value="0" oninput="calculate()"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3.5 py-2.5 text-sm font-semibold tabular-nums" />
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-600 flex items-center justify-between">
+            <span>Precio máximo sugerido para no perder:</span>
+            <strong id="max-safe-price" class="text-slate-900 font-bold tabular-nums">$0 MXN</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Columna Derecha: Clasificación de Piezas del Lote -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">2. Desglosa las piezas del lote</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pon cuántas piezas vienen de cada tipo y a cómo las venderías.</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Fila 1: Básicos -->
+          <div class="grid grid-cols-12 gap-2.5 items-center bg-slate-50 border border-slate-200/70 rounded-xl p-3">
+            <div class="col-span-12 sm:col-span-4">
+              <div class="text-xs font-bold text-slate-800">🚗 Básicos / Mainline</div>
+              <div class="text-[11px] text-slate-500">Rotación normal</div>
+            </div>
+            <div class="col-span-5 sm:col-span-3">
+              <label for="qty-basic" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Piezas</label>
+              <input id="qty-basic" type="number" min="0" step="1" value="10" oninput="calculate()"
+                class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold tabular-nums focus:border-indigo-500 focus:outline-none" />
+            </div>
+            <div class="col-span-5 sm:col-span-3">
+              <label for="price-basic" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Venta c/u ($)</label>
+              <input id="price-basic" type="number" min="0" step="5" value="55" oninput="calculate()"
+                class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-bold tabular-nums focus:border-indigo-500 focus:outline-none" />
+            </div>
+            <div class="col-span-2 text-right">
+              <div class="text-[10px] text-slate-400">Subtotal</div>
+              <div id="sub-basic" class="text-xs font-bold text-slate-900 tabular-nums">$550</div>
+            </div>
+          </div>
+
+          <!-- Fila 2: Más buscados -->
+          <div class="grid grid-cols-12 gap-2.5 items-center bg-amber-50/70 border border-amber-200/80 rounded-xl p-3">
+            <div class="col-span-12 sm:col-span-4">
+              <div class="text-xs font-bold text-amber-900">🔥 Más buscados / JDM</div>
+              <div class="text-[11px] text-amber-700/80">Porsche, Civic, Skyline</div>
+            </div>
+            <div class="col-span-5 sm:col-span-3">
+              <label for="qty-hot" class="block text-[10px] font-semibold text-amber-800/80 mb-0.5">Piezas</label>
+              <input id="qty-hot" type="number" min="0" step="1" value="4" oninput="calculate()"
+                class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-2 text-sm font-bold tabular-nums focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div class="col-span-5 sm:col-span-3">
+              <label for="price-hot" class="block text-[10px] font-semibold text-amber-800/80 mb-0.5">Venta c/u ($)</label>
+              <input id="price-hot" type="number" min="0" step="5" value="75" oninput="calculate()"
+                class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-2 text-sm font-bold tabular-nums focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div class="col-span-2 text-right">
+              <div class="text-[10px] text-amber-700/70">Subtotal</div>
+              <div id="sub-hot" class="text-xs font-bold text-amber-950 tabular-nums">$300</div>
+            </div>
+          </div>
+
+          <!-- Fila 3: Premium / STH / TH -->
+          <div class="grid grid-cols-12 gap-2.5 items-center bg-fuchsia-50/60 border border-fuchsia-200/80 rounded-xl p-3">
+            <div class="col-span-12 sm:col-span-4">
+              <div class="text-xs font-bold text-fuchsia-950">💎 Premium / STH / TH</div>
+              <div class="text-[11px] text-fuchsia-700/80">Piezas especiales</div>
+            </div>
+            <div class="col-span-5 sm:col-span-3">
+              <label for="qty-prem" class="block text-[10px] font-semibold text-fuchsia-800/80 mb-0.5">Piezas</label>
+              <input id="qty-prem" type="number" min="0" step="1" value="1" oninput="calculate()"
+                class="w-full rounded-lg border border-fuchsia-300 bg-white px-2.5 py-2 text-sm font-bold tabular-nums focus:border-fuchsia-500 focus:outline-none" />
+            </div>
+            <div class="col-span-5 sm:col-span-3">
+              <label for="price-prem" class="block text-[10px] font-semibold text-fuchsia-800/80 mb-0.5">Venta c/u ($)</label>
+              <input id="price-prem" type="number" min="0" step="10" value="150" oninput="calculate()"
+                class="w-full rounded-lg border border-fuchsia-300 bg-white px-2.5 py-2 text-sm font-bold tabular-nums focus:border-fuchsia-500 focus:outline-none" />
+            </div>
+            <div class="col-span-2 text-right">
+              <div class="text-[10px] text-fuchsia-700/70">Subtotal</div>
+              <div id="sub-prem" class="text-xs font-bold text-fuchsia-950 tabular-nums">$150</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra visual de proporción costo vs ganancia -->
+        <div class="pt-2">
+          <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1.5">
+            <span>Costo total vs. Ganancia neta</span>
+            <span id="bar-ratio-label" class="tabular-nums">60% costo / 40% ganancia</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden flex">
+            <div id="bar-cost" class="bg-slate-700 h-full transition-all duration-300" style="width: 60%"></div>
+            <div id="bar-profit" class="bg-emerald-500 h-full transition-all duration-300" style="width: 40%"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Formateo de moneda en pesos mexicanos (MXN)
+     */
+    function fmtMXN(val, decimals = 0) {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(val);
+    }
+
+    /**
+     * Muestra un mensaje temporal sin usar alert()
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    /**
+     * Lee los inputs, ejecuta el cálculo del lote y actualiza toda la interfaz
+     */
+    function calculate() {
+      const lotPrice = Math.max(0, Number(document.getElementById('input-lot-price').value) || 0);
+      const extraCost = Math.max(0, Number(document.getElementById('input-extra-cost').value) || 0);
+      const discountPerUnit = Math.max(0, Number(document.getElementById('input-discount').value) || 0);
+
+      const qtyBasic = Math.max(0, Math.floor(Number(document.getElementById('qty-basic').value) || 0));
+      const priceBasic = Math.max(0, Number(document.getElementById('price-basic').value) || 0);
+
+      const qtyHot = Math.max(0, Math.floor(Number(document.getElementById('qty-hot').value) || 0));
+      const priceHot = Math.max(0, Number(document.getElementById('price-hot').value) || 0);
+
+      const qtyPrem = Math.max(0, Math.floor(Number(document.getElementById('qty-prem').value) || 0));
+      const pricePrem = Math.max(0, Number(document.getElementById('price-prem').value) || 0);
+
+      const totalQty = qtyBasic + qtyHot + qtyPrem;
+      const totalCost = lotPrice + extraCost;
+
+      // Subtotales aplicando descuento promedio estimado por pieza si aplica
+      const subBasic = qtyBasic * Math.max(0, priceBasic - discountPerUnit);
+      const subHot = qtyHot * Math.max(0, priceHot - discountPerUnit);
+      const subPrem = qtyPrem * Math.max(0, pricePrem - discountPerUnit);
+      const totalRevenue = subBasic + subHot + subPrem;
+
+      const netProfit = totalRevenue - totalCost;
+      const unitCost = totalQty > 0 ? totalCost / totalQty : 0;
+      const avgSalePrice = totalQty > 0 ? totalRevenue / totalQty : 0;
+      const marginPct = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+      const roiPct = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+      const breakevenUnits = avgSalePrice > 0 ? Math.ceil(totalCost / avgSalePrice) : 0;
+
+      // Actualizar subtotales por categoría
+      document.getElementById('sub-basic').textContent = fmtMXN(subBasic);
+      document.getElementById('sub-hot').textContent = fmtMXN(subHot);
+      document.getElementById('sub-prem').textContent = fmtMXN(subPrem);
+
+      // Actualizar KPIs
+      document.getElementById('kpi-profit').textContent = fmtMXN(netProfit);
+      document.getElementById('kpi-margin').textContent = `Margen: ${marginPct.toFixed(1)}% sobre venta`;
+
+      const roiBadge = document.getElementById('kpi-roi');
+      roiBadge.textContent = `${roiPct >= 0 ? '+' : ''}${roiPct.toFixed(0)}% ROI`;
+      roiBadge.className = netProfit >= 0
+        ? 'text-[11px] font-bold bg-emerald-400 text-emerald-950 px-2 py-0.5 rounded-full tabular-nums'
+        : 'text-[11px] font-bold bg-rose-400 text-rose-950 px-2 py-0.5 rounded-full tabular-nums';
+
+      document.getElementById('kpi-unit-cost').textContent = fmtMXN(unitCost, 2);
+      document.getElementById('kpi-total-cost').textContent = `Inversión total: ${fmtMXN(totalCost)}`;
+      document.getElementById('kpi-revenue').textContent = fmtMXN(totalRevenue);
+      document.getElementById('kpi-total-qty').textContent = `${totalQty} piezas totales`;
+
+      document.getElementById('kpi-breakeven').textContent = totalQty > 0 ? `${breakevenUnits} pzas` : '0 pzas';
+      document.getElementById('kpi-breakeven-sub').textContent = totalQty > 0
+        ? `Venta prom. ${fmtMXN(avgSalePrice, 0)} c/u`
+        : 'Agrega piezas al lote';
+
+      document.getElementById('max-safe-price').textContent = fmtMXN(Math.max(0, totalRevenue - extraCost));
+
+      // Barra visual
+      const costPct = totalRevenue > 0 ? Math.min(100, Math.max(0, (totalCost / totalRevenue) * 100)) : 100;
+      const profPct = Math.max(0, 100 - costPct);
+      document.getElementById('bar-cost').style.width = `${costPct}%`;
+      document.getElementById('bar-profit').style.width = `${profPct}%`;
+      document.getElementById('bar-ratio-label').textContent = `${costPct.toFixed(0)}% costo / ${profPct.toFixed(0)}% ganancia`;
+
+      // Semáforo de decisión
+      updateVerdict(totalQty, netProfit, roiPct);
+    }
+
+    /**
+     * Actualiza el banner de recomendación según el ROI del lote
+     */
+    function updateVerdict(totalQty, netProfit, roiPct) {
+      const banner = document.getElementById('verdict-banner');
+      const dot = document.getElementById('verdict-dot');
+      const title = document.getElementById('verdict-title');
+      const desc = document.getElementById('verdict-desc');
+
+      if (totalQty === 0) {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-100 border-slate-200 text-slate-800';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        title.textContent = 'Agrega piezas para evaluar el lote';
+        desc.textContent = 'Escribe cuántas piezas básicas, buscadas o premium incluye la oferta.';
+      } else if (netProfit <= 0) {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-rose-50 border-rose-200 text-rose-950';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        title.textContent = 'No conviene: estás perdiendo o tablas';
+        desc.textContent = 'Regatea el precio del lote o descarta la compra para no comprometer tu capital.';
+      } else if (roiPct < 35) {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-amber-50 border-amber-200 text-amber-950';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        title.textContent = 'Lote justo / Margen apretado';
+        desc.textContent = 'Sí ganas, pero el retorno es menor al 35%. Solo tómalo si trae piezas muy fáciles de mover.';
+      } else {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-950';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        title.textContent = '¡Excelente lote para comprar!';
+        desc.textContent = 'Tienes buen margen de ganancia libre y recuperación rápida de tu inversión.';
+      }
+    }
+
+    /**
+     * Copia un resumen en texto plano compatible con iframes (document.execCommand)
+     */
+    function copySummary() {
+      const lotPrice = document.getElementById('input-lot-price').value || 0;
+      const extraCost = document.getElementById('input-extra-cost').value || 0;
+      const unitCost = document.getElementById('kpi-unit-cost').textContent;
+      const revenue = document.getElementById('kpi-revenue').textContent;
+      const profit = document.getElementById('kpi-profit').textContent;
+      const roi = document.getElementById('kpi-roi').textContent;
+      const totalQty = document.getElementById('kpi-total-qty').textContent;
+      const breakeven = document.getElementById('kpi-breakeven').textContent;
+
+      const text = [
+        '📊 Evaluación de Lote — Garage Castly 1:64',
+        `• Piezas: ${totalQty}`,
+        `• Precio lote: $${lotPrice} + $${extraCost} extras`,
+        `• Costo real c/u: ${unitCost}`,
+        `• Venta proyectada: ${revenue}`,
+        `• Ganancia neta: ${profit} (${roi})`,
+        `• Punto de equilibrio: ${breakeven}`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('✓ Resumen del lote copiado al portapapeles');
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /**
+     * Limpia los campos a cero para evaluar un lote nuevo
+     */
+    function resetForm() {
+      ['input-lot-price', 'input-extra-cost', 'input-discount', 'qty-basic', 'qty-hot', 'qty-prem'].forEach(id => {
+        document.getElementById(id).value = 0;
+      });
+      calculate();
+      showToast('Campos reiniciados');
+    }
+
+    window.onload = calculate;
+  </script>
+</body>
+</html>
