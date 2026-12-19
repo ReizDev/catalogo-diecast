@@ -157,7 +157,7 @@
 
         /* Hero Banner */
 .hero-banner {
-    background: linear-gradient(180deg, #0b101b 0%, #111827 100%);
+    background: linear-gradient(180deg, #3f8586 0%, #1947ab 100%);
     color: #f8fafc;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     padding: 24px 0;
@@ -1765,6 +1765,42 @@
     </div>
 
     <script>
+        function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function isSafeHttpUrl(rawUrl) {
+    const trimmed = String(rawUrl ?? '').trim();
+    if (!trimmed) return null;
+    try {
+        const parsed = new URL(trimmed, window.location.origin);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+        }
+    } catch (_) {
+        return null;
+    }
+    return null;
+}
+
+function isSafeImageSrc(rawSrc) {
+    const trimmed = String(rawSrc ?? '').trim();
+    if (!trimmed) return null;
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(trimmed)) {
+        return trimmed;
+    }
+    return isSafeHttpUrl(trimmed);
+}
+
+function isSafeHexColor(rawColor) {
+    const trimmed = String(rawColor ?? '').trim();
+    return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(trimmed) ? trimmed : '#2563eb';
+}
         // =========================================================================
         // 1. ESTADO Y DATOS INICIALES (7 Carritos precargados)
         // =========================================================================
@@ -2387,6 +2423,12 @@
         }
 
         function renderCatalog() {
+            const safeImg = isSafeImageSrc(car.image);
+            const safeAccent = isSafeHexColor(car.accent);
+            const safeName = escapeHtml(car.name);
+            const safeBrand = escapeHtml(car.brand);
+            const safeColor = escapeHtml(car.color);
+            const safeSeries = escapeHtml(car.series || 'Escala 1:64 • Blíster sellado');
             const grid = document.getElementById('catalog-grid');
             const emptyBox = document.getElementById('empty-catalog');
             const q = document.getElementById('search-input').value.trim().toLowerCase();
@@ -2692,6 +2734,61 @@
         }
 
         function renderContactBar() {
+            function renderContactBar() {
+    document.getElementById('display-delivery').textContent = contactInfo.delivery || DEFAULT_CONTACT.delivery;
+    document.getElementById('display-bank').textContent = contactInfo.bank || 'Transferencia SPEI';
+    document.getElementById('display-beneficiary').textContent = contactInfo.beneficiary || 'Garage Castly';
+
+    const clabeClean = (contactInfo.clabe || '').trim();
+    document.getElementById('display-clabe').textContent = clabeClean
+        ? clabeClean
+        : 'Configura tu CLABE en "Contacto y Pago"';
+
+    const row = document.getElementById('social-buttons-row');
+    row.innerHTML = '';
+
+    const waBtn = document.createElement('button');
+    waBtn.className = 'btn-emerald-soft';
+    waBtn.type = 'button';
+    waBtn.textContent = 'WhatsApp Directo';
+    waBtn.addEventListener('click', () => {
+        window.open(
+            buildWhatsAppLink('Hola, vi tu catálogo de Diecast 1:64 y me gustaría preguntar por disponibilidad.'),
+            '_blank',
+            'noopener,noreferrer'
+        );
+    });
+    row.appendChild(waBtn);
+
+    const normalizeSocial = (raw, base) => {
+        const val = String(raw || '').trim();
+        if (!val) return null;
+        const candidate = /^https?:\/\//i.test(val) ? val : `${base}/${val.replace(/^@/, '')}`;
+        return isSafeHttpUrl(candidate);
+    };
+
+    const igUrl = normalizeSocial(contactInfo.instagram, 'https://instagram.com');
+    if (igUrl) {
+        const a = document.createElement('a');
+        a.href = igUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'btn btn-outline';
+        a.textContent = 'Instagram';
+        row.appendChild(a);
+    }
+
+    const fbUrl = normalizeSocial(contactInfo.facebook, 'https://facebook.com');
+    if (fbUrl) {
+        const a = document.createElement('a');
+        a.href = fbUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'btn btn-outline';
+        a.textContent = 'Facebook';
+        row.appendChild(a);
+    }
+}
             document.getElementById('display-delivery').textContent = contactInfo.delivery || DEFAULT_CONTACT.delivery;
             document.getElementById('display-bank').textContent = contactInfo.bank || 'Transferencia SPEI';
             document.getElementById('display-beneficiary').textContent = contactInfo.beneficiary || 'Garage Castly';
