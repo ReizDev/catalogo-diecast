@@ -2422,140 +2422,142 @@ function isSafeHexColor(rawColor) {
             if (stage) stage.innerHTML = buildCarSVG(car);
         }
 
-        function renderCatalog() {
-            const safeImg = isSafeImageSrc(car.image);
-            const safeAccent = isSafeHexColor(car.accent);
-            const safeName = escapeHtml(car.name);
-            const safeBrand = escapeHtml(car.brand);
-            const safeColor = escapeHtml(car.color);
-            const safeSeries = escapeHtml(car.series || 'Escala 1:64 • Blíster sellado');
-            const grid = document.getElementById('catalog-grid');
-            const emptyBox = document.getElementById('empty-catalog');
-            const q = document.getElementById('search-input').value.trim().toLowerCase();
+function renderCatalog(){
+    const grid = document.getElementById('catalog-grid');
+    const emptyBox = document.getElementById('empty-catalog');
+    const q = document.getElementById('search-input').value.trim().toLowerCase();
 
-            const list = inventory.filter(car => {
-                if (activeFilter === 'AVAILABLE' && car.stock <= 0) return false;
-                if (activeFilter === 'HOT' && !car.isHot) return false;
-                if ((activeFilter === 'Hot Wheels' || activeFilter === 'Matchbox') && car.brand !== activeFilter) return false;
+    const list = inventory.filter(car => {
+        if (activeFilter === 'AVAILABLE' && car.stock <= 0) return false;
+        if (activeFilter === 'HOT' && !car.isHot) return false;
+        if ((activeFilter === 'Hot Wheels' || activeFilter === 'Matchbox') && car.brand !== activeFilter) return false;
 
-                if (q) {
-                    const hay = `${car.name} ${car.color} ${car.series} ${car.brand}`.toLowerCase();
-                    if (!hay.includes(q)) return false;
-                }
-                return true;
-            });
+        if (q) {
+            const hay = `${car.name} ${car.color} ${car.series} ${car.brand}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
 
-            if (list.length === 0) {
-                grid.innerHTML = '';
-                emptyBox.classList.remove('hidden');
-                return;
-            }
+    if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+    }
 
-            emptyBox.classList.add('hidden');
-            grid.innerHTML = list.map(car => {
-                const reservedCount = reservations
-                    .filter(r => r.carId === car.id)
-                    .reduce((s, r) => s + Number(r.qty || 0), 0);
+    emptyBox.classList.add('hidden');
+    grid.innerHTML = list.map(car => {
+        const safeImg = isSafeImageSrc(car.image);
+        const safeAccent = isSafeHexColor(car.accent);
+        const safeName = escapeHtml(car.name);
+        const safeBrand = escapeHtml(car.brand);
+        const safeColor = escapeHtml(car.color);
+        const safeSeries = escapeHtml(car.series || 'Escala 1:64 • Blíster sellado');
+        const safeId = escapeHtml(car.id);
 
-                const inCart = cart.find(i => i.carId === car.id);
-                const cartQty = inCart ? inCart.qty : 0;
-                const available = car.stock > 0;
-                const unitMargin = Number(car.price) - Number(car.cost || 0);
+        const reservedCount = reservations
+            .filter(r => r.carId === car.id)
+            .reduce((s, r) => s + Number(r.qty || 0), 0);
 
-                let triggersHtml = '';
-                if (car.stock === 1) {
-                    triggersHtml += `<span class="badge-urgent">¡Última pieza disponible!</span>`;
-                } else if (car.stock === 2 || car.stock === 3) {
-                    triggersHtml += `<span class="badge-low-stock">¡Solo quedan ${car.stock} disponibles!</span>`;
-                }
-                if (car.isHot && available) {
-                    triggersHtml += `<span class="badge-hot">🔥 Más buscado</span>`;
-                }
-                if (reservedCount > 0 && available) {
-                    triggersHtml += `<span class="badge-social-res">⚡ Alguien ya apartó uno hoy</span>`;
-                }
+        const inCart = cart.find(i => i.carId === car.id);
+        const cartQty = inCart ? inCart.qty : 0;
+        const available = car.stock > 0;
+        const unitMargin = Number(car.price) - Number(car.cost || 0);
 
-                const sellerSection = isVendorMode ? `
-                    <div class="seller-box">
-                        <div class="seller-profit-line">
-                            <span>Costo: <strong class="mono">$${car.cost || 0}</strong></span>
-                            <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$${unitMargin} MXN</strong></span>
+        let triggersHtml = '';
+        if (car.stock === 1) {
+            triggersHtml += `<span class="badge-urgent">¡Última pieza disponible!</span>`;
+        } else if (car.stock === 2 || car.stock === 3) {
+            triggersHtml += `<span class="badge-low-stock">¡Solo quedan ${car.stock} disponibles!</span>`;
+        }
+        if (car.isHot && available) {
+            triggersHtml += `<span class="badge-hot">🔥 Más buscado</span>`;
+        }
+        if (reservedCount > 0 && available) {
+            triggersHtml += `<span class="badge-social-res">⚡ Alguien ya apartó uno hoy</span>`;
+        }
+
+        const sellerSection = isVendorMode ? `
+            <div class="seller-box">
+                <div class="seller-profit-line">
+                    <span>Costo: <strong class="mono">$${Number(car.cost || 0)}</strong></span>
+                    <span>Ganancia/pza: <strong class="mono" style="color: #059669;">+$${unitMargin} MXN</strong></span>
+                </div>
+                <div class="seller-btns">
+                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                        <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" ${!available ? 'disabled' : ''} onclick="reserveUnit('${safeId}', 1)">Apartar 1</button>
+                        <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" ${!available ? 'disabled' : ''} onclick="sellUnitDirect('${safeId}', 1)">Vender 1</button>
+                        <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('${safeId}')">+1 Stock</button>
+                    </div>
+                    <div style="display:flex; gap:5px;">
+                        <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('${safeId}')">Editar</button>
+                        <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('${safeId}')">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        ` : '';
+
+        return `
+            <article class="car-card ${!available ? 'sold-out' : ''}">
+                <div>
+                    <div class="card-media">
+                        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${safeName}" onerror="handleImgFallback(this, '${safeId}')">` : ''}
+                        <div class="media-badges-top">
+                            <span class="media-tag mono">${safeBrand.toUpperCase()}</span>
+                            <span class="media-tag mono">${Number(car.stock)} ${car.stock === 1 ? 'PIEZA' : 'PIEZAS'}</span>
                         </div>
-                        <div class="seller-btns">
-                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                                <button class="btn-amber-soft" style="padding:5px 8px; font-size:11px;" ${!available ? 'disabled' : ''} onclick="reserveUnit('${car.id}', 1)">Apartar 1</button>
-                                <button class="btn-emerald-soft" style="padding:5px 8px; font-size:11px;" ${!available ? 'disabled' : ''} onclick="sellUnitDirect('${car.id}', 1)">Vender 1</button>
-                                <button class="btn-subtle" style="padding:5px 8px; font-size:11px;" onclick="addStockOne('${car.id}')">+1 Stock</button>
-                            </div>
-                            <div style="display:flex; gap:5px;">
-                                <button class="btn-outline" style="padding:5px 8px; font-size:11px;" onclick="openCarModal('${car.id}')">Editar</button>
-                                <button class="btn-rose-soft" style="padding:5px 8px; font-size:11px;" onclick="deleteCar('${car.id}')">Eliminar</button>
-                            </div>
+                        <div id="svg-stage-${safeId}" class="svg-stage">
+                            ${!safeImg ? buildCarSVG({ ...car, accent: safeAccent }) : ''}
                         </div>
                     </div>
-                ` : '';
 
-                return `
-                    <article class="car-card ${!available ? 'sold-out' : ''}">
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <div>
+                                <div class="card-title">${safeName}</div>
+                                <div class="card-series">${safeSeries}</div>
+                            </div>
+                            <span class="kpi-pill ${available ? 'pill-emerald' : 'pill-slate'}">
+                                ${available ? 'Disponible' : 'Agotado'}
+                            </span>
+                        </div>
+
+                        ${triggersHtml ? `<div class="urgency-row">${triggersHtml}</div>` : ''}
+
+                        <div class="meta-chips">
+                            <span class="chip">
+                                <span class="color-swatch" style="background:${safeAccent};"></span>
+                                ${safeColor}
+                            </span>
+                            <span class="chip mono">Stock: ${Number(car.stock)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="price-action-row">
                         <div>
-                            <div class="card-media">
-                                ${car.image ? `<img src="${car.image}" alt="${car.name}" onerror="handleImgFallback(this, '${car.id}')">` : ''}
-                                <div class="media-badges-top">
-                                    <span class="media-tag mono">${car.brand.toUpperCase()}</span>
-                                    <span class="media-tag mono">${car.stock} ${car.stock === 1 ? 'PIEZA' : 'PIEZAS'}</span>
-                                </div>
-                                <div id="svg-stage-${car.id}" class="svg-stage">
-                                    ${!car.image ? buildCarSVG(car) : ''}
-                                </div>
-                            </div>
-
-                            <div class="card-body">
-                                <div class="card-title-row">
-                                    <div>
-                                        <div class="card-title">${car.name}</div>
-                                        <div class="card-series">${car.series || 'Escala 1:64 • Blíster sellado'}</div>
-                                    </div>
-                                    <span class="kpi-pill ${available ? 'pill-emerald' : 'pill-slate'}">
-                                        ${available ? 'Disponible' : 'Agotado'}
-                                    </span>
-                                </div>
-
-                                ${triggersHtml ? `<div class="urgency-row">${triggersHtml}</div>` : ''}
-
-                                <div class="meta-chips">
-                                    <span class="chip">
-                                        <span class="color-swatch" style="background:${car.accent || '#2563eb'};"></span>
-                                        ${car.color}
-                                    </span>
-                                    <span class="chip mono">Stock: ${car.stock}</span>
-                                </div>
-                            </div>
+                            <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
+                            <div class="price-tag mono">$${Number(car.price)} <small>MXN</small></div>
                         </div>
 
-                        <div class="card-footer">
-                            <div class="price-action-row">
-                                <div>
-                                    <div style="font-size:10px; color:var(--text-muted);">Precio directo</div>
-                                    <div class="price-tag mono">$${car.price} <small>MXN</small></div>
-                                </div>
-
-                                <div style="display:flex; gap:6px; align-items:center;">
-                                    ${available ? `
-                                        <button class="btn-emerald-soft" onclick="openSingleWhatsApp('${car.id}')">WhatsApp</button>
-                                        <button class="${cartQty > 0 ? 'btn-blue' : 'btn-primary'}" ${cartQty >= car.stock ? 'disabled' : ''} onclick="addToCart('${car.id}')">
-                                            ${cartQty > 0 ? `Pedido (${cartQty}/${car.stock}) +` : '+ Pedir'}
-                                        </button>
-                                    ` : `
-                                        <button class="btn-subtle" disabled>Agotado</button>
-                                    `}
-                                </div>
-                            </div>
-                            ${sellerSection}
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            ${available ? `
+                                <button class="btn-emerald-soft" onclick="openSingleWhatsApp('${safeId}')">WhatsApp</button>
+                                <button class="${cartQty > 0 ? 'btn-blue' : 'btn-primary'}" ${cartQty >= car.stock ? 'disabled' : ''} onclick="addToCart('${safeId}')">
+                                    ${cartQty > 0 ? `Pedido (${cartQty}/${car.stock}) +` : '+ Pedir'}
+                                </button>
+                            ` : `
+                                <button class="btn-subtle" disabled>Agotado</button>
+                            `}
                         </div>
-                    </article>
-                `;
-            }).join('');
-        }
+                    </div>
+                    ${sellerSection}
+                </div>
+            </article>
+        `;
+    }).join('');
+}
 
         // =========================================================================
         // 6. CARRITO DE PEDIDO Y DESCUENTO POR LOTE
@@ -2733,8 +2735,7 @@ function isSafeHexColor(rawColor) {
             window.open(buildWhatsAppLink(msg), '_blank', 'noopener,noreferrer');
         }
 
-        function renderContactBar() {
-            function renderContactBar() {
+function renderContactBar(){
     document.getElementById('display-delivery').textContent = contactInfo.delivery || DEFAULT_CONTACT.delivery;
     document.getElementById('display-bank').textContent = contactInfo.bank || 'Transferencia SPEI';
     document.getElementById('display-beneficiary').textContent = contactInfo.beneficiary || 'Garage Castly';
@@ -2814,7 +2815,7 @@ function isSafeHexColor(rawColor) {
             }
 
             row.innerHTML = html;
-        }
+        
 
         function copyClabeToClipboard() {
             const clabe = (contactInfo.clabe || '').trim();
