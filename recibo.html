@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recibo Digital | GARAGE CASTLY 1:64</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6fb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Estilo sutil de corte de ticket */
+    .receipt-divider {
+      border-top: 2px dashed #e2e8f0;
+    }
+    /* Reglas de impresión / PDF: solo muestra el recibo centrado */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: auto;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      header,
+      #editor-panel,
+      #action-bar-mobile,
+      #toast,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #preview-column {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+      }
+      #receipt-card {
+        width: 100% !important;
+        max-width: 440px !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 16px !important;
+        margin: 0 auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast de confirmación (sin alert ni confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-sm z-50 hidden no-print">
+    <div class="bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#00ff2a] shrink-0"></span>
+      <span id="toast-text">Acción completada</span>
+    </div>
+  </div>
+
+  <!-- Cabecera Ejecutiva Oscura -->
+  <header class="sticky top-0 z-30 bg-[#0f172a] border-b border-white/10 text-white no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo SVG vectorial GARAGE CASTLY -->
+        <div class="w-11 h-11 rounded-xl bg-[#090d16] border border-[#ff00aa]/60 flex items-center justify-center shrink-0 shadow-md">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Garage Castly">
+            <path d="M6 12.5H12.5L15.2 29.5H38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="14.5" y="15" width="24" height="12" rx="2.2" fill="#ff00aa"/>
+            <line x1="20.5" y1="17.5" x2="20.5" y2="24.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="26.5" y1="17.5" x2="26.5" y2="24.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="32.5" y1="17.5" x2="32.5" y2="24.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="39" cy="14" r="3.8" fill="#ffea00" stroke="#0f172a" stroke-width="1.2"/>
+            <circle cx="18" cy="35" r="3.7" fill="#00ff2a"/>
+            <circle cx="18" cy="35" r="1.2" fill="#0f172a"/>
+            <circle cx="34.5" cy="35" r="3.7" fill="#00ff2a"/>
+            <circle cx="34.5" cy="35" r="1.2" fill="#0f172a"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-wide text-sm sm:text-base uppercase">Garage Castly</span>
+            <span class="bg-[#ff00aa] text-white text-[10px] font-black px-1.5 py-0.5 rounded">1:64</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Generador de Nota / Recibo Digital • Monterrey, N.L.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="hidden sm:inline-flex text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 rounded-xl transition-colors">
+          ← Catálogo
+        </a>
+        <button type="button" onclick="window.print()" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl transition-colors shadow-sm">
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal: 2 Columnas en Escritorio -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- COLUMNA IZQUIERDA: Panel de Edición -->
+    <section id="editor-panel" class="lg:col-span-6 space-y-4 no-print">
+
+      <!-- Barra rápida de acciones -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="startNewReceipt()" class="flex-1 sm:flex-none text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2.5 rounded-xl transition-colors">
+          + Nuevo recibo
+        </button>
+        <div class="flex items-center gap-2 flex-1 sm:flex-none justify-end">
+          <button type="button" onclick="copyWhatsAppSummary()" class="flex-1 sm:flex-none text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2.5 rounded-xl transition-colors shadow-sm">
+            Copiar WhatsApp
+          </button>
+          <button type="button" onclick="window.print()" class="text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-xl transition-colors">
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Datos de la Venta -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">1. Datos de la venta</h2>
+            <p class="text-xs text-slate-500">Se refleja al instante en tu recibo digital.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Folio -->
+          <div>
+            <label for="input-folio" class="block text-xs font-semibold text-slate-700 mb-1">Folio</label>
+            <div class="flex gap-2">
+              <input id="input-folio" type="text" value="GC-2026-001" oninput="renderReceipt()"
+                class="w-full font-mono-num text-sm font-bold rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2" />
+              <button type="button" onclick="generateNextFolio()" title="Generar siguiente folio"
+                class="shrink-0 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold px-3 rounded-xl transition-colors">
+                +1
+              </button>
+            </div>
+          </div>
+
+          <!-- Fecha y hora -->
+          <div>
+            <label for="input-datetime" class="block text-xs font-semibold text-slate-700 mb-1">Fecha y hora</label>
+            <input id="input-datetime" type="text" oninput="renderReceipt()"
+              class="w-full text-sm font-medium rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2" />
+          </div>
+
+          <!-- Cliente -->
+          <div class="sm:col-span-2">
+            <label for="input-customer" class="block text-xs font-semibold text-slate-700 mb-1">Nombre del comprador / cliente</label>
+            <input id="input-customer" type="text" value="Carlos Mendoza" placeholder="Ej. Carlos Mendoza" oninput="renderReceipt()"
+              class="w-full text-sm font-semibold rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2" />
+          </div>
+
+          <!-- Método de pago -->
+          <div>
+            <label for="input-method" class="block text-xs font-semibold text-slate-700 mb-1">Método de pago</label>
+            <select id="input-method" onchange="renderReceipt()"
+              class="w-full text-sm font-semibold rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2">
+              <option value="Transferencia SPEI">Transferencia SPEI</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Tarjeta / Mercado Pago Point">Tarjeta / Mercado Pago Point</option>
+            </select>
+          </div>
+
+          <!-- Estado del pago -->
+          <div>
+            <label for="input-status" class="block text-xs font-semibold text-slate-700 mb-1">Estado del pago</label>
+            <select id="input-status" onchange="handleStatusChange()"
+              class="w-full text-sm font-bold rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2">
+              <option value="PAGADO">PAGADO</option>
+              <option value="APARTADO / ANTICIPO">APARTADO / ANTICIPO</option>
+              <option value="PENDIENTE">PENDIENTE</option>
+            </select>
+          </div>
+
+          <!-- Lugar de entrega -->
+          <div class="sm:col-span-2">
+            <label for="input-location" class="block text-xs font-semibold text-slate-700 mb-1">Lugar de entrega</label>
+            <input id="input-location" type="text" value="FIME / CU, San Nicolás" placeholder="Ej. FIME / CU, La Y Griega, Punto acordado" oninput="renderReceipt()"
+              class="w-full text-sm font-medium rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Lista Dinámica de Piezas -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">2. Piezas / Carritos</h2>
+            <p class="text-xs text-slate-500">Agrega o edita cada modelo escala 1:64.</p>
+          </div>
+          <button type="button" onclick="addItemRow()"
+            class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-xl transition-colors">
+            + Agregar pieza
+          </button>
+        </div>
+
+        <div id="items-editor-list" class="space-y-2.5">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+
+      <!-- 3. Descuento, Anticipo y Notas -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-sm font-bold text-slate-900">3. Ajustes y mensaje al pie</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="input-discount" class="block text-xs font-semibold text-slate-700 mb-1">Descuento ($ MXN)</label>
+            <input id="input-discount" type="number" min="0" step="1" value="10" oninput="renderReceipt()"
+              class="w-full font-mono-num text-sm font-bold rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2" />
+          </div>
+
+          <div id="deposit-field-wrap" class="hidden">
+            <label for="input-deposit" class="block text-xs font-semibold text-amber-800 mb-1">Anticipo recibido ($ MXN)</label>
+            <input id="input-deposit" type="number" min="0" step="1" value="50" oninput="renderReceipt()"
+              class="w-full font-mono-num text-sm font-bold rounded-xl border border-amber-300 bg-amber-50 focus:bg-white focus:border-amber-500 focus:outline-none px-3 py-2" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="input-notes" class="block text-xs font-semibold text-slate-700 mb-1">Notas / Mensaje al pie del recibo</label>
+            <textarea id="input-notes" rows="2" oninput="renderReceipt()"
+              class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none px-3 py-2 resize-none">Gracias por coleccionar con Garage Castly MTY. Piezas en blíster sellado.</textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: Vista Previa del Recibo Digital -->
+    <section id="preview-column" class="lg:col-span-6 lg:sticky lg:top-20 flex flex-col items-center">
+      <div class="w-full max-w-[440px]">
+        <div class="flex items-center justify-between mb-2.5 px-1 no-print">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Vista previa del ticket</span>
+          <span class="text-[11px] font-medium text-slate-400">Listo para captura o PDF</span>
+        </div>
+
+        <!-- TARJETA DEL RECIBO -->
+        <article id="receipt-card" class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-300/40 overflow-hidden">
+
+          <!-- Encabezado Oscuro del Ticket -->
+          <div class="bg-[#0f172a] text-white px-6 py-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#090d16] border border-[#ff00aa]/70 flex items-center justify-center shrink-0">
+                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 12.5H12.5L15.2 29.5H38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="14.5" y="15" width="24" height="12" rx="2.2" fill="#ff00aa"/>
+                    <line x1="20.5" y1="17.5" x2="20.5" y2="24.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="26.5" y1="17.5" x2="26.5" y2="24.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="32.5" y1="17.5" x2="32.5" y2="24.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="39" cy="14" r="3.8" fill="#ffea00" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="18" cy="35" r="3.7" fill="#00ff2a"/>
+                    <circle cx="18" cy="35" r="1.2" fill="#0f172a"/>
+                    <circle cx="34.5" cy="35" r="3.7" fill="#00ff2a"/>
+                    <circle cx="34.5" cy="35" r="1.2" fill="#0f172a"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-black text-base tracking-wide uppercase">Garage Castly</span>
+                    <span class="bg-[#ff00aa] text-white text-[9px] font-black px-1.5 py-0.5 rounded">1:64</span>
+                  </div>
+                  <p class="text-[11px] text-slate-300">Nota de Venta Digital • Monterrey, N.L.</p>
+                </div>
+              </div>
+
+              <!-- Badge Estado -->
+              <span id="rcp-status-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400 text-emerald-950 whitespace-nowrap">
+                PAGADO
+              </span>
+            </div>
+          </div>
+
+          <!-- Cuerpo del Recibo -->
+          <div class="px-6 py-5 space-y-4">
+
+            <!-- Metadatos -->
+            <div class="grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs bg-slate-50 border border-slate-100 rounded-2xl p-3.5">
+              <div>
+                <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Folio</div>
+                <div id="rcp-folio" class="font-mono-num font-bold text-slate-900 mt-0.5">GC-2026-001</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Fecha</div>
+                <div id="rcp-datetime" class="font-semibold text-slate-700 mt-0.5">—</div>
+              </div>
+              <div class="col-span-2 border-t border-slate-200/70 pt-2 flex justify-between items-center gap-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Comprador</span>
+                <span id="rcp-customer" class="font-bold text-slate-900 text-right">—</span>
+              </div>
+              <div class="col-span-2 flex justify-between items-center gap-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Entrega</span>
+                <span id="rcp-location" class="font-medium text-slate-700 text-right">—</span>
+              </div>
+              <div class="col-span-2 flex justify-between items-center gap-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pago</span>
+                <span id="rcp-method" class="font-semibold text-slate-800 text-right">—</span>
+              </div>
+            </div>
+
+            <!-- Tabla de Artículos -->
+            <div>
+              <div class="grid grid-cols-12 text-[10px] font-bold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-200">
+                <div class="col-span-7">Pieza / Casting</div>
+                <div class="col-span-2 text-center">Cant</div>
+                <div class="col-span-3 text-right">Importe</div>
+              </div>
+              <div id="rcp-items-list" class="divide-y divide-slate-100">
+                <!-- Filas renderizadas por JS -->
+              </div>
+            </div>
+
+            <!-- Separador punteado -->
+            <div class="receipt-divider"></div>
+
+            <!-- Totales -->
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between text-slate-500">
+                <span>Subtotal (<span id="rcp-total-qty">0</span> piezas)</span>
+                <span id="rcp-subtotal" class="font-mono-num font-semibold text-slate-700">$0.00</span>
+              </div>
+              <div id="rcp-discount-row" class="flex justify-between text-emerald-600 font-semibold hidden">
+                <span>Descuento por lote</span>
+                <span id="rcp-discount" class="font-mono-num">-$0.00</span>
+              </div>
+
+              <!-- Total Principal -->
+              <div class="flex items-center justify-between pt-2.5 mt-2 border-t border-slate-200">
+                <span class="text-sm font-extrabold text-slate-900">TOTAL MXN</span>
+                <span id="rcp-total" class="font-mono-num text-xl font-black text-indigo-700">$0.00</span>
+              </div>
+
+              <!-- Desglose de Anticipo (solo si estado es APARTADO / ANTICIPO) -->
+              <div id="rcp-deposit-block" class="hidden mt-3 bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">
+                <div class="flex justify-between text-xs text-amber-800 font-medium">
+                  <span>Anticipo recibido</span>
+                  <span id="rcp-deposit-amt" class="font-mono-num font-bold">-$0.00</span>
+                </div>
+                <div class="flex justify-between text-sm text-amber-950 font-extrabold pt-1 border-t border-amber-200/80">
+                  <span>Restante por pagar</span>
+                  <span id="rcp-balance" class="font-mono-num">$0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pie del recibo -->
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 text-center space-y-1">
+              <p id="rcp-notes" class="text-[11px] text-slate-600 leading-relaxed">
+                Gracias por coleccionar con Garage Castly MTY. Piezas en blíster sellado.
+              </p>
+              <p class="text-[10px] font-bold text-slate-400 tracking-wide uppercase pt-1">
+                Comprobante Digital • Garage Castly 1:64
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // Estado Inicial de Piezas (Ejemplos realistas)
+    // =========================================================================
+    let items = [
+      { id: 1, name: 'Hot Wheels Pagani Utopia', qty: 1, price: 65 },
+      { id: 2, name: 'Matchbox 2022 Porsche Macan', qty: 1, price: 55 }
+    ];
+    let nextItemId = 3;
+    let toastTimer = null;
+
+    /**
+     * Formatea números a moneda MXN ($0.00)
+     */
+    function fmtMXN(amount) {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(Number(amount) || 0);
+    }
+
+    /**
+     * Obtiene fecha y hora legible actual (Monterrey)
+     */
+    function getCurrentDateTimeStr() {
+      const now = new Date();
+      return now.toLocaleString('es-MX', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).replace('.', '');
+    }
+
+    /**
+     * Muestra notificación temporal en pantalla sin alert()
+     */
+    function showToast(msg) {
+      const box = document.getElementById('toast');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    /**
+     * Escapa HTML básico para prevenir inyección al renderizar nombres de piezas
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Incrementa el número secuencial del folio (ej. GC-2026-001 -> GC-2026-002)
+     */
+    function generateNextFolio() {
+      const input = document.getElementById('input-folio');
+      const current = input.value.trim();
+      const match = current.match(/^(.*?)(\d+)$/);
+      if (match) {
+        const prefix = match[1];
+        const digits = match[2];
+        const nextNum = String(Number(digits) + 1).padStart(digits.length, '0');
+        input.value = `${prefix}${nextNum}`;
+      } else {
+        input.value = 'GC-2026-001';
+      }
+      renderReceipt();
+      showToast(`Folio actualizado: ${input.value}`);
+    }
+
+    /**
+     * Muestra u oculta el campo de anticipo según el estado seleccionado
+     */
+    function handleStatusChange() {
+      const status = document.getElementById('input-status').value;
+      const wrap = document.getElementById('deposit-field-wrap');
+      wrap.classList.toggle('hidden', status !== 'APARTADO / ANTICIPO');
+      renderReceipt();
+    }
+
+    /**
+     * Agrega una nueva fila vacía de carrito
+     */
+    function addItemRow() {
+      items.push({ id: nextItemId++, name: '', qty: 1, price: 55 });
+      renderItemsEditor();
+      renderReceipt();
+    }
+
+    /**
+     * Elimina una fila de carrito por su ID
+     */
+    function removeItemRow(id) {
+      items = items.filter(item => item.id !== id);
+      renderItemsEditor();
+      renderReceipt();
+    }
+
+    /**
+     * Actualiza un campo específico de una fila sin perder foco
+     */
+    function updateItemField(id, field, value) {
+      const target = items.find(i => i.id === id);
+      if (!target) return;
+      if (field === 'name') {
+        target.name = value;
+      } else if (field === 'qty') {
+        target.qty = Math.max(1, Math.floor(Number(value) || 1));
+      } else if (field === 'price') {
+        target.price = Math.max(0, Number(value) || 0);
+      }
+      renderReceipt();
+    }
+
+    /**
+     * Renderiza el editor dinámico de filas de piezas
+     */
+    function renderItemsEditor() {
+      const container = document.getElementById('items-editor-list');
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 text-xs text-slate-400 border border-dashed border-slate-300 rounded-xl">
+            No hay piezas en el recibo. Toca <strong>"+ Agregar pieza"</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="grid grid-cols-12 gap-2 items-end bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+          <div class="col-span-12 sm:col-span-6">
+            <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Modelo / Casting</label>
+            <input type="text" value="${escapeHtml(item.name)}" placeholder="Ej. Hot Wheels Civic Custom"
+              oninput="updateItemField(${item.id}, 'name', this.value)"
+              class="w-full text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 bg-white px-2.5 py-2 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="col-span-4 sm:col-span-2">
+            <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Cant</label>
+            <input type="number" min="1" step="1" value="${item.qty}"
+              oninput="updateItemField(${item.id}, 'qty', this.value)"
+              class="w-full font-mono-num text-xs sm:text-sm font-bold rounded-lg border border-slate-300 bg-white px-2 py-2 text-center focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="col-span-6 sm:col-span-3">
+            <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Precio c/u ($)</label>
+            <input type="number" min="0" step="1" value="${item.price}"
+              oninput="updateItemField(${item.id}, 'price', this.value)"
+              class="w-full font-mono-num text-xs sm:text-sm font-bold rounded-lg border border-slate-300 bg-white px-2.5 py-2 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="col-span-2 sm:col-span-1 flex justify-end">
+            <button type="button" onclick="removeItemRow(${item.id})" title="Eliminar pieza"
+              class="w-full h-[36px] flex items-center justify-center rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition-colors">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Calcula totales y actualiza toda la vista previa del recibo
+     */
+    function calculateTotals() {
+      const totalQty = items.reduce((sum, i) => sum + (Number(i.qty) || 0), 0);
+      const subtotal = items.reduce((sum, i) => sum + ((Number(i.qty) || 0) * (Number(i.price) || 0)), 0);
+      const discount = Math.max(0, Number(document.getElementById('input-discount').value) || 0);
+      const total = Math.max(0, subtotal - discount);
+      const deposit = Math.max(0, Number(document.getElementById('input-deposit').value) || 0);
+      const balance = Math.max(0, total - deposit);
+      return { totalQty, subtotal, discount, total, deposit, balance };
+    }
+
+    function renderReceipt() {
+      const folio = document.getElementById('input-folio').value.trim() || 'GC-2026-001';
+      const datetime = document.getElementById('input-datetime').value.trim() || getCurrentDateTimeStr();
+      const customer = document.getElementById('input-customer').value.trim() || 'Cliente General';
+      const method = document.getElementById('input-method').value;
+      const status = document.getElementById('input-status').value;
+      const location = document.getElementById('input-location').value.trim() || 'Punto acordado';
+      const notes = document.getElementById('input-notes').value.trim();
+
+      document.getElementById('rcp-folio').textContent = folio;
+      document.getElementById('rcp-datetime').textContent = datetime;
+      document.getElementById('rcp-customer').textContent = customer;
+      document.getElementById('rcp-method').textContent = method;
+      document.getElementById('rcp-location').textContent = location;
+      document.getElementById('rcp-notes').textContent = notes || 'Gracias por coleccionar con Garage Castly 1:64.';
+
+      // Badge de estado
+      const badge = document.getElementById('rcp-status-badge');
+      badge.textContent = status;
+      if (status === 'PAGADO') {
+        badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#00ff2a] text-slate-950 whitespace-nowrap';
+      } else if (status === 'APARTADO / ANTICIPO') {
+        badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#ffea00] text-slate-950 whitespace-nowrap';
+      } else {
+        badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500 text-white whitespace-nowrap';
+      }
+
+      // Lista de artículos en el ticket
+      const rcpList = document.getElementById('rcp-items-list');
+      if (items.length === 0) {
+        rcpList.innerHTML = `<div class="py-4 text-center text-xs text-slate-400">Sin artículos registrados</div>`;
+      } else {
+        rcpList.innerHTML = items.map(item => {
+          const lineTotal = (Number(item.qty) || 0) * (Number(item.price) || 0);
+          return `
+            <div class="grid grid-cols-12 items-center py-2.5 text-xs gap-1">
+              <div class="col-span-7 pr-1">
+                <div class="font-bold text-slate-900 leading-snug">${escapeHtml(item.name || 'Pieza sin nombre')}</div>
+                <div class="text-[10px] text-slate-400 font-mono-num">${fmtMXN(item.price)} c/u</div>
+              </div>
+              <div class="col-span-2 text-center font-mono-num font-bold text-slate-700">${item.qty}</div>
+              <div class="col-span-3 text-right font-mono-num font-bold text-slate-900">${fmtMXN(lineTotal)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Totales
+      const { totalQty, subtotal, discount, total, deposit, balance } = calculateTotals();
+      document.getElementById('rcp-total-qty').textContent = totalQty;
+      document.getElementById('rcp-subtotal').textContent = fmtMXN(subtotal);
+
+      const discRow = document.getElementById('rcp-discount-row');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('rcp-discount').textContent = `-${fmtMXN(discount)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+
+      document.getElementById('rcp-total').textContent = fmtMXN(total);
+
+      const depositBlock = document.getElementById('rcp-deposit-block');
+      if (status === 'APARTADO / ANTICIPO') {
+        depositBlock.classList.remove('hidden');
+        document.getElementById('rcp-deposit-amt').textContent = `-${fmtMXN(deposit)}`;
+        document.getElementById('rcp-balance').textContent = fmtMXN(balance);
+      } else {
+        depositBlock.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Copia un resumen formateado listo para pegar en WhatsApp
+     */
+    function copyWhatsAppSummary() {
+      const folio = document.getElementById('input-folio').value.trim();
+      const datetime = document.getElementById('input-datetime').value.trim();
+      const customer = document.getElementById('input-customer').value.trim() || 'Cliente';
+      const method = document.getElementById('input-method').value;
+      const status = document.getElementById('input-status').value;
+      const location = document.getElementById('input-location').value.trim();
+      const notes = document.getElementById('input-notes').value.trim();
+      const { totalQty, subtotal, discount, total, deposit, balance } = calculateTotals();
+
+      const itemLines = items.map(i => {
+        const line = (Number(i.qty) || 0) * (Number(i.price) || 0);
+        return `• ${i.qty}x ${i.name || 'Pieza Diecast'} — ${fmtMXN(line)}`;
+      }).join('\n');
+
+      const lines = [
+        `🧾 *RECIBO DIGITAL — GARAGE CASTLY 1:64*`,
+        `Folio: *${folio}*`,
+        `Fecha: ${datetime}`,
+        `Cliente: ${customer}`,
+        `Estado: *${status}*`,
+        `Pago: ${method}`,
+        `Entrega: ${location}`,
+        ``,
+        `📦 *Detalle (${totalQty} piezas):*`,
+        itemLines || '• Sin piezas',
+        ``,
+        `Subtotal: ${fmtMXN(subtotal)}`
+      ];
+
+      if (discount > 0) lines.push(`Descuento: -${fmtMXN(discount)}`);
+      lines.push(`*Total: ${fmtMXN(total)} MXN*`);
+
+      if (status === 'APARTADO / ANTICIPO') {
+        lines.push(`Anticipo recibido: -${fmtMXN(deposit)}`);
+        lines.push(`*Restante por pagar: ${fmtMXN(balance)} MXN*`);
+      }
+
+      if (notes) {
+        lines.push(``, notes);
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('✓ Resumen copiado listo para WhatsApp');
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /**
+     * Reinicia campos para una nueva venta e incrementa el folio +1
+     */
+    function startNewReceipt() {
+      generateNextFolio();
+      document.getElementById('input-datetime').value = getCurrentDateTimeStr();
+      document.getElementById('input-customer').value = '';
+      document.getElementById('input-status').value = 'PAGADO';
+      document.getElementById('input-discount').value = 0;
+      document.getElementById('input-deposit').value = 0;
+      items = [{ id: nextItemId++, name: '', qty: 1, price: 55 }];
+      handleStatusChange();
+      renderItemsEditor();
+      renderReceipt();
+      showToast('Nuevo recibo listo');
+    }
+
+    window.onload = function () {
+      document.getElementById('input-datetime').value = getCurrentDateTimeStr();
+      handleStatusChange();
+      renderItemsEditor();
+      renderReceipt();
+    };
+  </script>
+</body>
+</html>
